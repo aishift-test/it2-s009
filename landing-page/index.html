@@ -8,23 +8,41 @@
 </head>
 <body>
 
+<!-- ===== Top bar ===== -->
+<nav class="topbar">
+  <a class="logo" href="#top">Breakthrough Author <em>Live</em></a>
+  <button class="menu-btn" id="menu-btn" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="menu" id="menu">
+    <a href="#about">About</a>
+    <a href="#results">Results</a>
+    <a href="#weeks">The 4 Weeks</a>
+    <a href="#bonuses">Bonuses</a>
+    <a href="#join">Price</a>
+    <a href="#faq">FAQ</a>
+  </div>
+</nav>
+
 <!-- ===== Section 1: Hero ===== -->
-<header class="hero">
-  <p class="brand">Breakthrough Author Live</p>
-  <h1>Write Your Bestselling Book in 4 Weeks, and Use Your Book to Land $10K-$50K Coaching Clients</h1>
-  <p class="sub">The 4-Week Challenge for Coaches | 500+ Coaches Have Done This | 108 Bestsellers and Counting</p>
+<header class="hero" id="top">
+  <h1>Write Your Bestselling Book in 4 Weeks <span class="hl">&mdash; and Use Your Book to Land $10K&ndash;$50K Coaching Clients</span></h1>
+  <p class="sub">The 4-Week Challenge for Coaches &middot; 500+ Coaches Have Done This &middot; 108 Bestsellers and Counting</p>
 
   <div class="video-box">
-    <div class="play"></div>
-    <p>Your video goes here<br><span>about 15 minutes &middot; plays muted with captions</span></p>
+    <div class="play-circle"><span class="play"></span></div>
+    <p>Watch the Free Training</p>
   </div>
 
-  <a class="btn" href="#join">Join the Challenge - $47</a>
+  <div class="cta">
+    <a class="btn" href="#join">Join the Challenge &mdash; $47</a>
+    <p class="micro">Regular price $950 &middot; Use code at checkout</p>
+  </div>
 
   <div class="trust-bar">
-    <span>Forbes</span>
-    <span>Inc</span>
-    <span>Entrepreneur</span>
+    <span class="logo-text">Forbes</span>
+    <span class="logo-text">Inc</span>
+    <span class="logo-text">Entrepreneur</span>
     <span>Hundreds of Trustpilot Reviews</span>
     <span>108 Bestsellers Published</span>
   </div>
@@ -33,7 +51,7 @@
 <!-- ===== Section 2: Sound Familiar? ===== -->
 <section class="light">
   <h2>Sound Familiar?</h2>
-  <ul class="check-list">
+  <ul class="q-list">
     <li>I've been thinking about writing my book for years but I can never find the time</li>
     <li>Other coaches in my space have books, and they're getting the clients I should be getting</li>
     <li>I'm not a writer, but I know my life experience belongs in a book</li>
@@ -41,12 +59,15 @@
     <li>I'm worried I'll write it and nobody will read it</li>
     <li>I just don't know where to start</li>
   </ul>
-  <p class="closing-line">If any of this sounds like you, you're in the right place.</p>
-  <a class="btn" href="#join">Join the Challenge - $47</a>
+  <p class="closing-line">If any of this sounds like you &mdash; <b>you're in the right place.</b></p>
+  <div class="cta">
+    <a class="btn" href="#join">Join the Challenge &mdash; $47</a>
+    <p class="micro">Regular price $950 &middot; Use code at checkout</p>
+  </div>
 </section>
 
 <!-- ===== Section 3: About ===== -->
-<section class="light">
+<section class="navy" id="about">
   <h2>Meet Dikshant Kapoor</h2>
 
   <div class="about-card">
@@ -59,9 +80,9 @@
     </div>
 
     <div class="about-text">
-      <p>My name is Dikshant Kapoor. I'm the founder of Coach Foundation.</p>
-      <p>Over the last decade, we've published 108 books for coaches. Every single one became a bestseller.</p>
-      <p>This is a family business. I built this system for my mother's first book, and it changed her life. Since then, we've helped over 500 coaches get their books out into the world.</p>
+      <p>My name is <b>Dikshant Kapoor</b>. I'm the founder of <b>Coach Foundation</b>.</p>
+      <p>Over the last decade, we've published <b class="gold">108 books</b> for coaches. Every single one became a bestseller.</p>
+      <p>This is a family business. I built this system for my mother's first book, and it changed her life. Since then, we've helped over <b class="gold">500 coaches</b> get their books out into the world.</p>
     </div>
   </div>
 
@@ -72,140 +93,217 @@
     <div class="stat"><b>10+</b><span>Years in Business</span></div>
   </div>
 
-  <div class="trust-bar dark-text">
-    <span>Forbes</span><span>Inc</span><span>Entrepreneur</span><span>Trustpilot</span>
+  <div class="trust-bar">
+    <span class="logo-text">Forbes</span><span class="logo-text">Inc</span><span class="logo-text">Entrepreneur</span><span>Trustpilot</span>
   </div>
 
-  <a class="btn" href="#join">Join the Challenge - $47</a>
+  <div class="cta">
+    <a class="btn" href="#join">Join the Challenge &mdash; $47</a>
+    <p class="micro">Regular price $950 &middot; Use code at checkout</p>
+  </div>
 </section>
 
 <!-- ===== Section 4: Case studies ===== -->
-<section class="light">
+<section class="light" id="results">
   <h2>Real Coaches, Real Results</h2>
 
   <div class="cards">
 
     <article class="card">
-      <div class="avatar">M</div>
+      <div class="avatar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      </div>
       <h3>Mynoo</h3>
-      <p>"Mynoo wasn't a coach before her book. She was in her sixties with decades of wisdom but no platform."</p>
-      <ul>
-        <li>$500K coaching business in year one</li>
-        <li>United Nations speaker, 4 times</li>
-        <li>Retreat prices went from $5K to $25K</li>
-        <li>3 invitations to Davos this year alone</li>
-        <li>"All from one book."</li>
+      <p class="quote">"Mynoo wasn't a coach before her book. She was in her sixties with decades of wisdom but no platform."</p>
+      <ul class="check-list">
+        <li><b class="gold">$500K</b> coaching business in year one</li>
+        <li>United Nations speaker &mdash; 4 times</li>
+        <li>Retreat prices: <b class="gold">$5K to $25K</b></li>
+        <li>3 invitations to Davos this year</li>
       </ul>
+      <p class="quote gold">"All from one book."</p>
     </article>
 
     <article class="card">
-      <div class="avatar">A</div>
+      <div class="avatar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      </div>
       <h3>Aila</h3>
-      <p>"Aila wanted to bring coaching to Albania, a country where it barely existed."</p>
-      <ul>
-        <li>4 corporate contracts at $50K each</li>
-        <li>$200K in one month</li>
-        <li>Voted second highest rated executive coach in Eastern Europe</li>
+      <p class="quote">"Aila wanted to bring coaching to Albania &mdash; a country where it barely existed."</p>
+      <ul class="check-list">
+        <li>4 corporate contracts at <b class="gold">$50K</b> each</li>
+        <li><b class="gold">$200K</b> in one month</li>
+        <li>Second highest rated executive coach in Eastern Europe</li>
       </ul>
     </article>
 
     <article class="card">
-      <div class="avatar">K</div>
+      <div class="avatar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      </div>
       <h3>Kaley</h3>
-      <p>"Kaley is a health and wellness coach focused on helping people live symptom-free."</p>
-      <ul>
-        <li>Named one of top 10 inspiring women making waves in the world</li>
+      <p class="quote">"Kaley is a health and wellness coach focused on helping people live symptom-free."</p>
+      <ul class="check-list">
+        <li>Top 10 inspiring women in the world</li>
         <li>Alongside Michelle Obama</li>
-        <li>Featured in Arianna Huffington's Thrive Global</li>
+        <li>Featured in Thrive Global</li>
       </ul>
     </article>
 
   </div>
 
-  <a class="btn" href="#join">Join the Challenge - $47</a>
+  <div class="cta">
+    <a class="btn" href="#join">Join the Challenge &mdash; $47</a>
+    <p class="micro">Regular price $950 &middot; Use code at checkout</p>
+  </div>
 </section>
 
 <!-- ===== Section 5: Why Most Coaching Books Fail ===== -->
 <section class="navy">
-  <h2>Why Most Coaching Books Fail</h2>
+  <h2>Why Most Coaching Books <span class="red">Fail</span></h2>
 
   <div class="blocks">
     <div class="block">
-      <div class="icon">!</div>
+      <div class="x-icon">&times;</div>
       <h3>The book doesn't lead anywhere</h3>
-      <p>Most coaches dump everything they know onto pages. No structure. No path. The reader finishes and thinks "that was nice", and moves on. No call. No client. No money. Your book needs to be built so the reader's last thought is "I need to work with this person."</p>
+      <p>Most coaches dump everything they know onto pages. No structure. No path. The reader finishes and thinks "that was nice" &mdash; and moves on. No call. No client. No money.</p>
+      <p class="strong">Your book needs to be built so the reader's last thought is "I need to work with this person."</p>
     </div>
 
     <div class="block">
-      <div class="icon">!</div>
+      <div class="x-icon">&times;</div>
       <h3>Nobody ever sees it</h3>
       <p>Malcolm Gladwell never ran a single ad for his books. Tony Robbins doesn't run ads. They get people with big audiences to promote them. Most coaches skip this entirely. They put the book on Amazon and wait.</p>
     </div>
 
     <div class="block">
-      <div class="icon">!</div>
+      <div class="x-icon">&times;</div>
       <h3>Author vs BESTSELLING Author</h3>
-      <p>You can get a book on Amazon. But "an author" means nothing: there are over a million of them. A BESTSELLING author? That changes everything. That's what got Mynoo to the United Nations. That's what turned Aila from unknown to $200K in contracts.</p>
+      <p>You can get a book on Amazon. But "an author" means nothing &mdash; there are over a million of them. A <b class="gold">BESTSELLING author</b>? That changes everything. That's what got Mynoo to the United Nations. That's what turned Aila from unknown to $200K in contracts.</p>
     </div>
   </div>
 
-  <p class="closing-line light-text">We help you get all three right. In four weeks.</p>
-  <a class="btn" href="#join">Join the Challenge - $47</a>
+  <p class="closing-line light-text">We help you get all three right. <b class="gold">In four weeks.</b></p>
+  <div class="cta">
+    <a class="btn" href="#join">Join the Challenge &mdash; $47</a>
+    <p class="micro">Regular price $950 &middot; Use code at checkout</p>
+  </div>
 </section>
 
 <!-- ===== Section 6: What you get, week by week ===== -->
-<section class="navy">
+<section class="light" id="weeks">
   <h2>Here's Exactly What Happens Inside the 4-Week Challenge</h2>
 
   <div class="weeks">
     <div class="week">
-      <div class="num">1</div>
-      <h3>Your Bestseller Book Idea</h3>
-      <p>We validate it, shape it, and our editing team (people who only work with coaching books) make sure it's built to bring you clients.</p>
-      <p class="value">Value: $495</p>
+      <div class="week-art">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3a6 6 0 0 0-3.5 10.9V17h7v-3.1A6 6 0 0 0 12 3Z"/><path d="M10 20h4"/></svg>
+      </div>
+      <div class="week-body">
+        <p class="label">Week One</p>
+        <h3>Your Bestseller Book Idea</h3>
+        <p>We validate it, shape it, and our editing team &mdash; people who only work with coaching books &mdash; make sure it's built to bring you clients.</p>
+        <p class="value">Value: $495</p>
+      </div>
     </div>
 
     <div class="week">
-      <div class="num">2</div>
-      <h3>Your Chapter-by-Chapter Outline</h3>
-      <p>Every chapter set up so the reader goes on a journey, and by the last page, their next move is to work with you.</p>
-      <p class="value">Value: $400</p>
+      <div class="week-art">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 3h10v18H7z"/><path d="M10 7h4M10 11h4M10 15h4"/></svg>
+      </div>
+      <div class="week-body">
+        <p class="label">Week Two</p>
+        <h3>Your Chapter-by-Chapter Outline</h3>
+        <p>Every chapter set up so the reader goes on a journey &mdash; and by the last page, their next move is to work with you.</p>
+        <p class="value">Value: $400</p>
+      </div>
     </div>
 
     <div class="week">
-      <div class="num">3</div>
-      <h3>Start Writing</h3>
-      <p>Live coaching plus our editors clean up at least your first chapter. Your words. Your voice. Polished to the point where it's ready to print.</p>
-      <p class="value">Value: $495</p>
+      <div class="week-art">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="12" rx="1"/><path d="M2 20h20"/></svg>
+      </div>
+      <div class="week-body">
+        <p class="label">Week Three</p>
+        <h3>Start Writing</h3>
+        <p>Live coaching plus our editors clean up at least your first chapter. Your words. Your voice. Polished to the point where it's ready to print.</p>
+        <p class="value">Value: $495</p>
+      </div>
     </div>
 
     <div class="week">
-      <div class="num">4</div>
-      <h3>Your Bestseller Launch Plan</h3>
-      <p>How to get people with audiences to spread the word. The five-day launch window. Which group to put your book in on Amazon. The full step-by-step to hit number one.</p>
-      <p class="value">Value: $495</p>
+      <div class="week-art">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="9" r="5"/><path d="M9 14l-1.5 7L12 19l4.5 2L15 14"/></svg>
+      </div>
+      <div class="week-body">
+        <p class="label">Week Four</p>
+        <h3>Your Bestseller Launch Plan</h3>
+        <p>How to get people with audiences to spread the word. The five-day launch window. The full step-by-step to hit number one.</p>
+        <p class="value">Value: $495</p>
+      </div>
     </div>
   </div>
 
-  <a class="btn" href="#join">Join the Challenge - $47</a>
+  <div class="cta">
+    <a class="btn" href="#join">Join the Challenge &mdash; $47</a>
+    <p class="micro">Regular price $950 &middot; Use code at checkout</p>
+  </div>
 </section>
 
 <!-- ===== Section 7: Bonuses ===== -->
-<section class="navy">
-  <h2>You Also Get All of This</h2>
+<section class="navy" id="bonuses">
+  <h2>You Also Get <span class="hl">All of This</span></h2>
 
   <ul class="bonus-list">
-    <li><b>Expert-Level Editing</b> - hands-on editing from our team throughout the challenge. Editors who only work on coaching books. <span class="value">Value: $2,000</span></li>
-    <li><b>Breakthrough Author Mastermind</b> - ongoing support group with me and other coaches. We don't shut the door after 4 weeks. Questions six months from now? We're still there. <span class="value">Value: $5,000</span></li>
-    <li><b>Bestseller Group Database</b> - which groups on Amazon work for your coaching niche and what it takes to hit number one in each. Data from 100+ launches. <span class="value">Value: $4,000</span></li>
-    <li><b>Podcast Paradise Workshop</b> - how to get podcast hosts to talk about your book to their listeners. We sold tickets for $1,000. Never released to the public. <span class="value">Value: $1,000</span></li>
-    <li><b>Press on Demand Workshop</b> - how to get media to cover your book and your business. Another $1,000 ticket event. <span class="value">Value: $1,000</span></li>
-    <li><b>Real-World Case Studies</b> - step by step, how coaches in multiple niches built real businesses from their books. Retreats. Contracts. High-ticket coaching. <span class="value">Value: $1,000</span></li>
-    <li><b>Live Listing on Coach Foundation</b> - 100,000 visitors a month. We normally charge $200/month. You get it free when your book is done. Because I want the world to find you. <span class="value">Value: $2,000/year</span></li>
+    <li>
+      <div class="bonus-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1Z"/><path d="M14 7l3 3"/></svg></div>
+      <b>Expert-Level Editing</b>
+      <p>Hands-on editing from our team throughout the challenge. Editors who only work on coaching books.</p>
+      <p class="value">$2,000</p>
+    </li>
+    <li>
+      <div class="bonus-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="8" r="3"/><circle cx="16" cy="10" r="2.5"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5"/><path d="M15 19c0-2 2-3.5 4-3.5"/></svg></div>
+      <b>Breakthrough Author Mastermind</b>
+      <p>Ongoing support group with me and other coaches. We don't shut the door after 4 weeks. Questions six months from now? We're still there.</p>
+      <p class="value">$5,000</p>
+    </li>
+    <li>
+      <div class="bonus-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></div>
+      <b>Bestseller Group Database</b>
+      <p>Which groups on Amazon work for your coaching niche and what it takes to hit number one in each. Data from 100+ launches.</p>
+      <p class="value">$4,000</p>
+    </li>
+    <li>
+      <div class="bonus-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg></div>
+      <b>Podcast Paradise Workshop</b>
+      <p>How to get podcast hosts to talk about your book to their listeners. Never released to the public.</p>
+      <p class="value">$1,000</p>
+    </li>
+    <li>
+      <div class="bonus-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h13v14H4z"/><path d="M17 8h3v11H7"/><path d="M7 9h7M7 12h7M7 15h4"/></svg></div>
+      <b>Press on Demand Workshop</b>
+      <p>How to get media to cover your book and your business.</p>
+      <p class="value">$1,000</p>
+    </li>
+    <li>
+      <div class="bonus-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M7 15l4-5 3 3 5-7"/></svg></div>
+      <b>Real-World Case Studies</b>
+      <p>Step by step, how coaches in multiple niches built real businesses from their books.</p>
+      <p class="value">$1,000</p>
+    </li>
+    <li>
+      <div class="bonus-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg></div>
+      <b>Live Listing on Coach Foundation</b>
+      <p>100,000 visitors a month. We normally charge $200/month. You get it free when your book is done.</p>
+      <p class="value">$2,000/year</p>
+    </li>
   </ul>
 
   <p class="total">Total value: <b>$13,385</b></p>
-  <a class="btn" href="#join">Join the Challenge - $47</a>
+  <div class="cta">
+    <a class="btn" href="#join">Join the Challenge &mdash; $47</a>
+    <p class="micro">Regular price $950 &middot; Use code at checkout</p>
+  </div>
 </section>
 
 <!-- ===== Section 8: The price ===== -->
@@ -219,7 +317,7 @@
   <p>We've built a whole team around coaching books. Editors. Designers. Launch people. Media teams. All for coaches. And we're always looking for the next great coach with a book that should be out in the world.</p>
   <p>Breakthrough Author Live is how we find those coaches.</p>
   <p>These four weeks let us work together. You get to see what we do. We get to see your idea, how you show up, what you're about. And if after the four weeks it makes sense for us to take your book the rest of the way to bestseller together, great, we'll talk. If not, you walk away with your idea locked in, your outline done, your first chapter edited, and a launch plan you can run with.</p>
-  <p class="closing-line">Either way, you win.</p>
+  <p class="closing-line">Either way, <b>you win.</b></p>
 
   <p class="price"><s>$950</s> <b>$47</b></p>
 
@@ -228,11 +326,14 @@
     <p>Go through all 4 weeks. If you don't feel it was worth your time, full refund. No questions. You keep everything.</p>
   </div>
 
-  <a class="btn" href="#join">Join the Challenge - $47</a>
+  <div class="cta">
+    <a class="btn" href="#join">Join the Challenge &mdash; $47</a>
+    <p class="micro">Regular price $950 &middot; Use code at checkout</p>
+  </div>
 </section>
 
 <!-- ===== Section 9: Who this is for / not for ===== -->
-<section class="light">
+<section class="navy">
   <h2>Who This Is For</h2>
 
   <div class="two-col">
@@ -260,7 +361,7 @@
 </section>
 
 <!-- ===== Section 10: FAQ ===== -->
-<section class="light">
+<section class="light" id="faq">
   <h2>Questions You Might Have</h2>
 
   <details>
@@ -307,7 +408,10 @@
   <p>You have something that can help people. You've known it for years. Maybe decades.</p>
   <p>Forty-seven dollars. Four weeks. Your book finally gets out of your head and into the world. Where it belongs.</p>
 
-  <a class="btn" href="#join">Join the Challenge - $47</a>
+  <div class="cta">
+    <a class="btn" href="#join">Join the Challenge &mdash; $47</a>
+    <p class="micro">Regular price $950 &middot; Use code at checkout</p>
+  </div>
 
   <p class="signoff">My name is Dikshant Kapoor. This is a family business. I can't wait to see you inside.</p>
 </section>
