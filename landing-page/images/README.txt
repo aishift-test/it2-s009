@@ -1,10 +1,8 @@
-Put your photo in this folder.
+Photos for the landing page.
 
-1. Name the file exactly: dikshant.jpg
-2. Put it here, next to this README.txt file.
-3. Refresh the page. Your photo appears in the "Meet Dikshant" section.
+dikshant.jpg           - the photo shown on the page. Small file (about 170 KB), square.
+dikshant-original.jpg  - your big original photo (about 12 MB). Kept as a backup.
+                         The page does NOT use this one. You can delete it if you want.
 
-A square photo looks best. A phone photo is fine too - the page crops it to a square.
-
-If your photo is a .png or .heic file, that is OK. Tell the assistant and it will
-change the file name in index.html for you.
+To change the photo: put a new square photo here and name it dikshant.jpg.
+Then tell the assistant, so it can save and publish the change.
