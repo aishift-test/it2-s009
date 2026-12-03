@@ -393,13 +393,17 @@ header.hero { padding-top: 40px; }
 }
 .week-art {
   background: radial-gradient(circle at 50% 45%, #2b3457 0%, var(--navy) 72%);
-  padding: 36px 0;
+  padding: 30px 0;
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--gold);
 }
-.week-art svg { width: 54px; height: 54px; }
+.week-art svg { display: block; }
+.art-book { height: 158px; width: auto; }
+.art-page { height: 172px; width: auto; }
+.art-laptop { width: 200px; height: auto; }
+.art-medal { width: 152px; height: auto; }
 .week-body { padding: 22px; }
 .week-body h3 { color: var(--ink); margin-bottom: 10px; }
 .label {
