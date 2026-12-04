@@ -54,7 +54,7 @@ came from.
 | featured | https://www.pexels.com/photo/8155771/ |
 | explore | https://www.pexels.com/photo/33417234/ |
 | join | https://www.pexels.com/photo/17262009/ |
-| corporate | https://www.pexels.com/photo/34840172/ |
+| corporate | https://www.pexels.com/photo/34618729/ |
 | family | https://www.pexels.com/photo/33078529/ |
 | celebration | https://www.pexels.com/photo/35457634/ |
 | cta | https://www.pexels.com/photo/24334592/ |
