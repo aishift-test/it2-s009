@@ -1,5 +1,5 @@
 /* ============================================================
-   VIVA CREW - shared behaviour for every page.
+   KAPOOR PRIVÉ - shared behaviour for every page.
    Small helpers only. No server, no login service.
    Demo bookings are kept in this browser only (localStorage).
    ============================================================ */

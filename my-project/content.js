@@ -210,11 +210,13 @@ var VIVA = (function () {
       points: ["Udaipur palace weddings", "Jaipur royal wedding celebrations", "Traditional Rajasthani bride and groom attire", "Heritage palace mandaps", "Traditional Rajasthani decorations and ceremonies"] },
 
     { key: "gujarat", name: "Gujarat", line: "Garba & Sangeet",
-      photo: "", alt: "",
+      photo: "gujarat",
+      alt: "A Gujarati Garba ceremony in a courtyard: a couple in a purple kurta and a red bandhani ghagra choli dance hand in hand, while women seated on striped mats around them clap and sing",
       points: ["Traditional Gujarati wedding ceremonies", "Beautiful Garba and Sangeet celebrations", "Colourful Gujarati wedding attire", "Traditional mandap decorations", "Authentic Gujarati wedding rituals"] },
 
     { key: "maharashtra", name: "Maharashtra", line: "Antarpat Ceremony",
-      photo: "", alt: "",
+      photo: "maharashtra",
+      alt: "A Maharashtrian wedding family portrait: the groom in a grey brocade sherwani with a white pheta cap and a pearl mundavalya across his forehead, the bride in a green silk saree with a nath and mundavalya, with four family members beside them",
       points: ["Traditional Maharashtrian bride and groom attire", "The Antarpat wedding ceremony", "Traditional Maharashtrian decorations", "Beautiful Marathi wedding celebrations"] },
 
     { key: "tamil-nadu", name: "Tamil Nadu", line: "Kanchipuram Silk",
@@ -226,15 +228,18 @@ var VIVA = (function () {
       points: ["Traditional Kerala Kasavu attire", "Beautiful Kerala wedding settings", "Authentic Kerala wedding traditions"] },
 
     { key: "andhra-telangana", name: "Andhra Pradesh & Telangana", line: "Telugu Ceremonies",
-      photo: "", alt: "",
+      photo: "andhra-telangana",
+      alt: "A Telugu wedding ritual: the bride in a red and gold silk saree and temple jewellery pours a stream of rice over the groom bowed head, in front of a red mandap with gold temple figures and flower garlands",
       points: ["Traditional Telugu wedding ceremonies", "Beautiful regional bridal attire", "Traditional wedding mandap decorations"] },
 
     { key: "karnataka", name: "Karnataka", line: "Mysore Aesthetics",
-      photo: "", alt: "",
+      photo: "karnataka",
+      alt: "A Kodagu wedding couple in Karnataka: the bride in a magenta silk saree with a gold border, the groom in white with a red checked cloth, a Mysore-style turban and heavy red bead garlands",
       points: ["Traditional Kannada wedding ceremonies", "Authentic Mysore-inspired wedding aesthetics"] },
 
     { key: "west-bengal", name: "West Bengal", line: "Topor & Mukut",
-      photo: "", alt: "",
+      photo: "west-bengal",
+      alt: "A Bengali bride in a red Benarasi saree with a gold border and a white mukut headpiece, holding out a sheer dupatta in front of a wedding stage decorated with a red flower arch and hanging birdcages",
       points: ["Traditional red and white bridal sarees", "Authentic Bengali wedding rituals", "Traditional topor and mukut", "Beautiful Bengali wedding decorations"] },
 
     { key: "uttar-pradesh-bihar", name: "Uttar Pradesh & Bihar", line: "North Indian Traditions",

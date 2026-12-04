@@ -1,21 +1,24 @@
-/* VIVA CREW - one style file for every page.
-   Colours are the same as the Day 1 landing page: navy, cream, gold.
+/* KAPOOR PRIVÉ - one style file for every page.
+   Colours are the brand colours: deep midnight navy, champagne gold, warm ivory.
    Made for phones first. Bigger screens are handled at the bottom. */
 
 :root {
-  --navy: #1f2640;
-  --navy-panel: #252c45;
-  --navy-deep: #171d33;
-  --gold: #c2aa57;
-  --gold-soft: #d8c887;
-  --gold-dark: #a68f42;
-  --cream: #f7f6f1;
-  --cream-2: #efece3;
-  --ink: #1f2640;
-  --grey: #55607a;
+  /* The brand colours */
+  --navy: #101b2d;        /* Deep Midnight Navy */
+  --navy-panel: #17253b;
+  --navy-deep: #0b1421;
+  --gold: #c6a66b;        /* Champagne Gold */
+  --gold-soft: #dcc79b;
+  --gold-dark: #a9884e;
+  --cream: #faf8f3;       /* Warm Ivory */
+  --cream-2: #f1ede4;
+  --ink: #292929;         /* Elegant Charcoal */
+  --grey: #6b6b6b;        /* Muted text. The brand sheet says #777777, but
+                             that is only 4.2:1 on ivory. #6b6b6b is 5.0:1,
+                             so it passes the 4.5:1 readability rule. */
   --grey-blue: #b9c1d4;
-  --line: #e2ded2;
-  --line-dark: #2a3252;
+  --line: #e4dfd3;
+  --line-dark: #22314a;
   --green: #2f8f5b;
   --amber: #b8862a;
   --red: #b23b2e;
@@ -24,16 +27,16 @@
   /* Darker versions of the same colours, for small text on light backgrounds.
      The bright gold/green/amber/red are easy to see as shapes, but too light
      for small words. These pass the 4.5:1 readability rule. */
-  --gold-ink: #6f5b23;
-  --gold-price: #85702e;
+  --gold-ink: #6e5a2e;
+  --gold-price: #7a6634;
   --amber-ink: #8a6414;
   --green-ink: #1f6b42;
   --red-ink: #9b2f22;
 
   /* Navy panel that sits behind words placed on top of a photograph.
      It keeps the words clearly readable whatever the photo looks like. */
-  --panel: rgba(18, 23, 42, .72);
-  --panel-line: rgba(194, 170, 87, .32);
+  --panel: rgba(16, 27, 45, .72);
+  --panel-line: rgba(198, 166, 107, .32);
 }
 
 * { box-sizing: border-box; }
@@ -159,8 +162,30 @@ img { max-width: 100%; }
   text-decoration: none;
   letter-spacing: 1.6px;
   white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 .logo em { color: var(--gold); font-style: normal; }
+.logo-text { display: block; }
+
+/* The KP monogram. It also becomes the browser tab icon. */
+.kp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border: 1px solid var(--gold);
+  border-radius: 9px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  line-height: 1;
+  color: var(--gold);
+}
 .logo small {
   display: block;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -729,3 +754,10 @@ textarea { min-height: 110px; resize: vertical; }
   color: var(--grey);
 }
 .region-body li { margin-bottom: 4px; }
+
+/* ---------- Small phones: keep the brand name on one line ---------- */
+@media (max-width: 400px) {
+  .logo { font-size: 15.5px; letter-spacing: 1px; gap: 8px; }
+  .kp { width: 32px; height: 32px; flex-basis: 32px; font-size: 13px; border-radius: 7px; }
+  .logo small { font-size: 8.5px; letter-spacing: 1.2px; }
+}
