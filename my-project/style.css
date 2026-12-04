@@ -224,9 +224,10 @@ img { max-width: 100%; }
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(180deg, rgba(23,29,51,.80) 0%, rgba(23,29,51,.84) 50%, rgba(14,18,35,.94) 100%);
+  background: linear-gradient(180deg, rgba(23,29,51,.44) 0%, rgba(23,29,51,.54) 42%, rgba(14,18,35,.86) 100%);
 }
 .hero .wrap { position: relative; z-index: 2; }
+.hero h1, .hero .lead, .hero .eyebrow, .hero-trust { text-shadow: 0 2px 16px rgba(10,13,25,.85), 0 1px 3px rgba(10,13,25,.9); }
 /* On a phone, show the middle of the photo, not the sky. */
 @media (max-width: 719px) {
   .hero .media img { object-position: center 58%; }
@@ -246,10 +247,11 @@ img { max-width: 100%; }
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(180deg, rgba(23,29,51,.74) 0%, rgba(16,20,39,.86) 100%);
+  background: linear-gradient(180deg, rgba(23,29,51,.52) 0%, rgba(16,20,39,.76) 100%);
 }
 .band .wrap { position: relative; z-index: 2; max-width: 760px; }
 .band h2 { color: #fff; }
+.band h2, .band p, .band .eyebrow { text-shadow: 0 2px 16px rgba(10,13,25,.85), 0 1px 3px rgba(10,13,25,.9); }
 .band p { color: #d8dde9; }
 .band .eyebrow { color: var(--gold); }
 .band-tall { padding: 96px 20px; }
