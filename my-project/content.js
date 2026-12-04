@@ -1,5 +1,5 @@
 /* ============================================================
-   VIVA CREW - WORDS FILE (the one place for all the wording)
+   KAPOOR PRIVÉ - WORDS FILE (the one place for all the wording)
    ------------------------------------------------------------
    Every page reads its words from here.
    To change a word on the whole website, change it once, here.
@@ -10,9 +10,12 @@ var VIVA = (function () {
 
   /* ---------- 1. The brand ---------- */
   var BRAND = {
-    name: "VIVA CREW",
-    promise: "Exceptional People. Unforgettable Events.",
-    short: "Luxury event crew, thoughtfully arranged."
+    name: "KAPOOR PRIVÉ",
+    descriptor: "Luxury Event Hospitality",
+    promise: "Where Every Celebration Becomes Extraordinary.",
+    statement: "Exceptional People. Extraordinary Experiences.",
+    short: "Luxury event hospitality, thoughtfully arranged.",
+    about: "KAPOOR PRIVÉ is a luxury event hospitality platform bringing together exceptional professionals and extraordinary celebrations."
   };
 
   /* ---------- 2. Premium terminology ----------
@@ -50,7 +53,7 @@ var VIVA = (function () {
     bookingWithdrawal: "Booking Withdrawal",
     crewProfile: "Crew Member Profile",
     guestAssistance: "Guest Assistance",
-    joinVivaCrew: "Join VIVA CREW",
+    joinVivaCrew: "Join the KAPOOR PRIVÉ Community",
     eventOpportunities: "Event Opportunities",
     serviceCategories: "Service Categories",
     eventRequirements: "Event Requirements",
@@ -64,13 +67,13 @@ var VIVA = (function () {
   /* ---------- 3. Button words ---------- */
   var BUTTONS = {
     login: "Welcome Back",
-    register: "Join VIVA CREW",
+    register: "Join the KAPOOR PRIVÉ Community",
     hireNow: "Book Your Crew",
     viewCrew: "Explore Our Crew",
     viewProfile: "Discover Profile",
     submitBooking: "Send Booking Invitation",
     applyNow: "Explore Opportunities",
-    registerAsCrew: "Become a Crew Member",
+    registerAsCrew: "Join Our Professional Community",
     payNow: "Proceed to Secure Checkout",
     viewMore: "Explore More",
     contactUs: "Connect With Our Team",
@@ -249,9 +252,9 @@ var VIVA = (function () {
 
   /* ---------- 7. Sample crew members (demo data for the website) ---------- */
   var CREW = [
-    { id: "arjun",  name: "Arjun Mehta",     role: "Banquet Service Professional", city: "Mumbai",    exp: "6 years",  verified: true,  rating: "4.9", events: 128, hourly: RATES.hourly, half: RATES.half, full: RATES.full, tags: ["Weddings", "Corporate"] },
-    { id: "priya",  name: "Priya Nair",      role: "Guest Relations Hostess",      city: "Bengaluru", exp: "5 years",  verified: true,  rating: "4.8", events: 96,  hourly: RATES.hourly, half: RATES.half, full: RATES.full, tags: ["Hospitality", "Receptions"] },
-    { id: "rohit",  name: "Rohit Sharma",    role: "Event Steward",               city: "Delhi NCR", exp: "7 years",  verified: true,  rating: "4.9", events: 174, hourly: RATES.hourly, half: RATES.half, full: RATES.full, tags: ["Corporate", "Large Events"] },
+    { id: "arjun",  name: "Bhaskar",     role: "Banquet Service Professional", city: "Mumbai",    exp: "6 years",  verified: true,  rating: "4.9", events: 128, hourly: RATES.hourly, half: RATES.half, full: RATES.full, tags: ["Weddings", "Corporate"] },
+    { id: "priya",  name: "Satnam",      role: "Guest Relations Hostess",      city: "Bengaluru", exp: "5 years",  verified: true,  rating: "4.8", events: 96,  hourly: RATES.hourly, half: RATES.half, full: RATES.full, tags: ["Hospitality", "Receptions"] },
+    { id: "rohit",  name: "Harsh",    role: "Event Steward",               city: "Delhi NCR", exp: "7 years",  verified: true,  rating: "4.9", events: 174, hourly: RATES.hourly, half: RATES.half, full: RATES.full, tags: ["Corporate", "Large Events"] },
     { id: "sneha",  name: "Sneha Iyer",      role: "Childcare & Family Assistant",city: "Chennai",   exp: "4 years",  verified: true,  rating: "5.0", events: 62,  hourly: RATES.hourly, half: RATES.half, full: RATES.full, tags: ["Family Care"] },
     { id: "imran",  name: "Imran Qureshi",   role: "Culinary Service Crew",       city: "Hyderabad", exp: "8 years",  verified: true,  rating: "4.8", events: 203, hourly: RATES.hourly, half: RATES.half, full: RATES.full, tags: ["Culinary", "Live Counters"] },
     { id: "kavya",  name: "Kavya Reddy",     role: "Event Coordinator Support",   city: "Pune",      exp: "3 years",  verified: false, rating: "4.6", events: 34,  hourly: RATES.hourly, half: RATES.half, full: RATES.full, tags: ["Celebrations"] },
