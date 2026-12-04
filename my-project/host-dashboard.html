@@ -236,8 +236,8 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById("no-invitations").classList.remove("hide");
   } else {
     box.innerHTML = all.map(function (b) {
-      var shiftName = b.shift === "hourly" ? VIVA.TERMS.hourlyRate
-                    : (b.shift === "half" ? VIVA.TERMS.halfShiftRate : VIVA.TERMS.fullShiftRate);
+      var shiftName = b.shift === "hourly" ? VIVA.RATE_LABELS.hourly
+                    : (b.shift === "half" ? VIVA.RATE_LABELS.half : VIVA.RATE_LABELS.full);
       return '<div class="card">' +
         '<div class="panel-head" style="border:0;padding:0;margin-bottom:10px">' +
           '<h4 class="mb0">' + b.eventType + ' &middot; ' + b.city + '</h4>' +

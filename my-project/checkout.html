@@ -115,8 +115,8 @@ document.addEventListener("DOMContentLoaded", function () {
     return;
   }
 
-  var shiftName = booking.shift === "hourly" ? VIVA.TERMS.hourlyRate
-                : (booking.shift === "half" ? VIVA.TERMS.halfShiftRate : VIVA.TERMS.fullShiftRate);
+  var shiftName = booking.shift === "hourly" ? VIVA.RATE_LABELS.hourly
+                : (booking.shift === "half" ? VIVA.RATE_LABELS.half : VIVA.RATE_LABELS.full);
 
   document.getElementById("booking-summary").innerHTML =
     '<div class="rates">' +

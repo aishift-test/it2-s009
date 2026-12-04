@@ -92,11 +92,16 @@ var VIVA = (function () {
     full: "Full-Shift Service Rate · " + RATES.fullHours + " hours"
   };
 
-  /* What a Crew Member keeps after the 12% Service Facilitation Fee. */
+  /* The Service Facilitation Fee is paid by the Event Host, on top of the
+     service rate. The Crew Member keeps the full service rate. */
   var FACILITATION_FEE_PERCENT = 12;
 
-  function crewIncome(serviceRate) {
-    return Math.round(serviceRate * (100 - FACILITATION_FEE_PERCENT) / 100);
+  function facilitationFee(serviceRate) {
+    return Math.round(serviceRate * FACILITATION_FEE_PERCENT / 100);
+  }
+
+  function hostTotal(serviceRate) {
+    return serviceRate + facilitationFee(serviceRate);
   }
 
   /* ---------- 4. Booking statuses (the real status is always shown) ---------- */
@@ -187,7 +192,8 @@ var VIVA = (function () {
     RATES: RATES,
     RATE_LABELS: RATE_LABELS,
     FACILITATION_FEE_PERCENT: FACILITATION_FEE_PERCENT,
-    crewIncome: crewIncome,
+    facilitationFee: facilitationFee,
+    hostTotal: hostTotal,
     BOOKING_STATUS: BOOKING_STATUS,
     VERIFY_STATUS: VERIFY_STATUS,
     SERVICES: SERVICES,
