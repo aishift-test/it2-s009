@@ -4,8 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VIVA CREW &mdash; Exceptional People. Unforgettable Events.</title>
-<meta name="description" content="VIVA CREW is a luxury event staffing and hospitality marketplace. Discover exceptional crew members for weddings, corporate events and private celebrations.">
+<meta name="description" content="VIVA CREW is a luxury event staffing and hospitality marketplace. Discover exceptional crew members for royal weddings, corporate events and private celebrations across India.">
 <link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="images/hero.webp" type="image/webp" fetchpriority="high">
 </head>
 <body>
 
@@ -26,6 +27,11 @@
 
 <!-- ===== Hero ===== -->
 <header class="hero">
+  <picture class="media">
+    <source srcset="images/hero.webp" type="image/webp">
+    <img src="images/hero.jpg" width="1920" height="1080" decoding="async" fetchpriority="high"
+         alt="A grand Indian palace courtyard prepared for a wedding celebration, with floral arrangements and rows of guest seating">
+  </picture>
   <div class="wrap">
     <span class="eyebrow">Luxury Event Staffing &amp; Hospitality</span>
     <h1>Exceptional People. <span>Unforgettable Events.</span></h1>
@@ -52,21 +58,88 @@
       <p>Choose your event requirements, and we will bring together professionals who suit the mood, the setting and the guests you are welcoming.</p>
     </div>
     <div class="grid grid-3" id="services-list"></div>
-    <div class="btn-row center-row" style="margin-top:28px">
-      <a class="btn btn-line" href="find-crew.html" data-btn="viewCrew">Explore Our Crew</a>
+  </div>
+</section>
+
+<!-- ===== Signature wedding band ===== -->
+<section class="band band-tall">
+  <picture class="media">
+    <source srcset="images/wedding.webp" type="image/webp">
+    <img src="images/wedding.jpg" width="1600" height="900" loading="lazy" decoding="async"
+         alt="A lavish floral wedding mandap decorated with white and pink flowers beneath chandeliers">
+  </picture>
+  <div class="wrap">
+    <span class="eyebrow">Signature Wedding Services</span>
+    <h2>Royal Celebrations. Exceptional Hospitality. Unforgettable Experiences.</h2>
+    <p>From the baraat to the final farewell, our crew moves quietly through your celebration &mdash; welcoming guests, caring for family, and keeping every moment effortless.</p>
+    <div class="btn-row center-row">
+      <a class="btn" href="find-crew.html" data-btn="viewCrew">Explore Our Crew</a>
     </div>
   </div>
 </section>
 
-<!-- ===== Featured crew ===== -->
+<!-- ===== Regional celebrations ===== -->
 <section class="section cream-2">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">Featured</span>
-      <h2>Meet the People Behind Extraordinary Experiences.</h2>
+      <span class="eyebrow">Across India</span>
+      <h2>Celebrations in Every Indian Tradition.</h2>
       <hr class="rule">
-      <p>Every profile shows real experience, guest feedback and clear service rates. No surprises, only confidence.</p>
+      <p>Punjabi baraats, Rajasthani palaces, grand banquet halls and seaside destinations. We match your crew to the culture and the setting of your celebration.</p>
     </div>
+    <div class="grid grid-2">
+      <figure class="photo-card">
+        <picture>
+          <source srcset="images/punjab.webp" type="image/webp">
+          <img src="images/punjab.jpg" width="800" height="600" loading="lazy" decoding="async"
+               alt="A wedding procession with red umbrellas passing through a palace courtyard">
+        </picture>
+        <figcaption><strong>Punjab</strong><span>Grand baraat celebrations and phulkari-inspired decor.</span></figcaption>
+      </figure>
+      <figure class="photo-card">
+        <picture>
+          <source srcset="images/rajasthan.webp" type="image/webp">
+          <img src="images/rajasthan.jpg" width="800" height="600" loading="lazy" decoding="async"
+               alt="The carved sandstone courtyard of a heritage Rajasthani palace">
+        </picture>
+        <figcaption><strong>Rajasthan</strong><span>Udaipur and Jaipur palace weddings, heritage courtyards and grand royal mandaps.</span></figcaption>
+      </figure>
+      <figure class="photo-card">
+        <picture>
+          <source srcset="images/delhi.webp" type="image/webp">
+          <img src="images/delhi.jpg" width="800" height="600" loading="lazy" decoding="async"
+               alt="A grand banquet hall with chandeliers and a long table dressed with flowers">
+        </picture>
+        <figcaption><strong>Delhi &amp; North India</strong><span>Luxury farmhouse weddings and grand banquet celebrations.</span></figcaption>
+      </figure>
+      <figure class="photo-card">
+        <picture>
+          <source srcset="images/destinations.webp" type="image/webp">
+          <img src="images/destinations.jpg" width="800" height="600" loading="lazy" decoding="async"
+               alt="An open-air wedding mandap decorated with flowers beside the sea at sunset">
+        </picture>
+        <figcaption><strong>Other Destinations</strong><span>Goan seaside weddings, Kerala celebrations, Hyderabad and Mumbai receptions.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Featured crew band ===== -->
+<section class="band">
+  <picture class="media">
+    <source srcset="images/featured.webp" type="image/webp">
+    <img src="images/featured.jpg" width="1600" height="900" loading="lazy" decoding="async"
+         alt="A palace courtyard set with floral decor and guest seating for an Indian wedding">
+  </picture>
+  <div class="wrap">
+    <span class="eyebrow">Featured</span>
+    <h2>Meet the People Behind Extraordinary Experiences.</h2>
+    <p>Every profile shows real experience, guest feedback and clear service rates. No surprises, only confidence.</p>
+  </div>
+</section>
+
+<section class="section cream">
+  <div class="wrap">
     <div class="grid grid-3" id="featured-crew"></div>
     <div class="btn-row center-row" style="margin-top:28px">
       <a class="btn btn-line" href="find-crew.html" data-btn="viewCrew">Explore Our Crew</a>
@@ -77,41 +150,49 @@
 <!-- ===== Family assistance ===== -->
 <section class="section navy">
   <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">Family Care</span>
-      <h2>Because Your Family Deserves to Enjoy Every Moment.</h2>
-      <hr class="rule">
-    </div>
-    <div class="grid grid-2">
-      <div class="card">
-        <h3>Gentle Care for Children</h3>
-        <p>Patient, warm professionals who keep little ones happily occupied, so parents can be present with their guests.</p>
+    <div class="split">
+      <div class="split-photo">
+        <picture>
+          <source srcset="images/family.webp" type="image/webp">
+          <img src="images/family.jpg" width="1200" height="900" loading="lazy" decoding="async"
+               alt="An older family member sharing a warm moment with a bride in traditional Indian wedding dress">
+        </picture>
       </div>
-      <div class="card">
-        <h3>Attentive Support for Elders</h3>
-        <p>Kind assistance with seating, meals and comfort, offered with the respect your family deserves.</p>
-      </div>
-      <div class="card">
-        <h3>A Calm, Reassuring Presence</h3>
-        <p>Someone dependable nearby throughout the celebration, so nothing feels rushed and no one feels forgotten.</p>
-      </div>
-      <div class="card">
-        <h3>Special Family Assistance</h3>
-        <p>Tell us what your family needs. We will match you with the right people and the right number of hands.</p>
+      <div>
+        <span class="eyebrow">Family Care</span>
+        <h2>Because Your Family Deserves to Enjoy Every Moment.</h2>
+        <hr class="rule rule-left">
+        <ul class="ticks">
+          <li><b>Gentle care for children</b> &mdash; patient, warm professionals who keep little ones happily occupied.</li>
+          <li><b>Attentive support for elders</b> &mdash; kind assistance with seating, meals and comfort.</li>
+          <li><b>A calm, reassuring presence</b> &mdash; someone dependable nearby all evening.</li>
+          <li><b>Special Family Assistance</b> &mdash; tell us what your family needs and we will arrange it.</li>
+        </ul>
+        <a class="btn btn-ghost" href="book.html">Connect With Our Team</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== Group booking ===== -->
+<!-- ===== Group booking band ===== -->
+<section class="band band-tall">
+  <picture class="media">
+    <source srcset="images/celebration.webp" type="image/webp">
+    <img src="images/celebration.jpg" width="1600" height="900" loading="lazy" decoding="async"
+         alt="Guests in colourful traditional Indian dress celebrating together at a family gathering">
+  </picture>
+  <div class="wrap">
+    <span class="eyebrow">Group Bookings</span>
+    <h2>One Celebration. One Perfectly Coordinated Team.</h2>
+    <p>For larger functions, we arrange a complete team that works together &mdash; one point of contact, one standard of service, one smooth evening.</p>
+    <div class="btn-row center-row">
+      <a class="btn" href="book.html" data-btn="hireNow">Book Your Crew</a>
+    </div>
+  </div>
+</section>
+
 <section class="section cream">
   <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">Group Bookings</span>
-      <h2>One Celebration. One Perfectly Coordinated Team.</h2>
-      <hr class="rule">
-      <p>For larger functions, we arrange a complete team that works together &mdash; one point of contact, one standard of service, one smooth evening.</p>
-    </div>
     <div class="grid grid-4">
       <div class="svc"><span class="svc-line">Step One</span><h3>Share Your Event</h3><p>Tell us the date, the city and how many guests you are expecting.</p></div>
       <div class="svc"><span class="svc-line">Step Two</span><h3>Meet Your Crew</h3><p>We suggest professionals who suit your celebration and your budget.</p></div>
@@ -121,8 +202,32 @@
   </div>
 </section>
 
-<!-- ===== Transparent rates ===== -->
+<!-- ===== Corporate ===== -->
 <section class="section cream-2">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <span class="eyebrow">Corporate</span>
+        <h2>Corporate Event Solutions.</h2>
+        <hr class="rule rule-left">
+        <p>Polished, discreet professionals for conferences, product launches, award evenings and guest receptions. Your delegates are looked after with quiet precision, from registration desk to closing toast.</p>
+        <div class="btn-row">
+          <a class="btn btn-line" href="book.html">Connect With Our Team</a>
+        </div>
+      </div>
+      <div class="split-photo" style="border-color: var(--line)">
+        <picture>
+          <source srcset="images/corporate.webp" type="image/webp">
+          <img src="images/corporate.jpg" width="1600" height="900" loading="lazy" decoding="async"
+               alt="A hospitality professional serving guests in a formal dining room with chandeliers">
+        </picture>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Transparent rates ===== -->
+<section class="section cream">
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">Rates</span>
@@ -161,7 +266,7 @@
 </section>
 
 <!-- ===== Trust ===== -->
-<section class="section cream">
+<section class="section cream-2">
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">Trust</span>
@@ -187,15 +292,19 @@
 </section>
 
 <!-- ===== Final CTA ===== -->
-<section class="section navy">
-  <div class="wrap center">
+<section class="band band-tall">
+  <picture class="media">
+    <source srcset="images/cta.webp" type="image/webp">
+    <img src="images/cta.jpg" width="1920" height="1080" loading="lazy" decoding="async"
+         alt="A palace courtyard with a decorated pool and floral arrangements prepared for an evening celebration">
+  </picture>
+  <div class="wrap">
     <span class="eyebrow">Begin</span>
     <h2>Make Every Celebration Extraordinary.</h2>
-    <hr class="rule">
-    <p style="max-width:560px;margin:0 auto 26px">Tell us about your event, or join our crew and be part of the celebrations we look after.</p>
+    <p>Tell us about your event, or join our crew and be part of the celebrations we look after.</p>
     <div class="btn-row center-row">
-      <a class="btn" href="find-crew.html">Book Your Crew</a>
-      <a class="btn btn-ghost" href="join.html">Become a Crew Member</a>
+      <a class="btn" href="find-crew.html" data-btn="hireNow">Book Your Crew</a>
+      <a class="btn btn-ghost" href="join.html" data-btn="registerAsCrew">Become a Crew Member</a>
     </div>
   </div>
 </section>
@@ -234,7 +343,8 @@
 <script src="content.js"></script>
 <script src="app.js"></script>
 <script>
-/* Fill the services list and the featured crew from the words file. */
+/* Fill the services list, the featured crew and the rate cards
+   from the words file. */
 document.addEventListener("DOMContentLoaded", function () {
   var svcSlot = document.getElementById("services-list");
   if (svcSlot) {
@@ -243,6 +353,7 @@ document.addEventListener("DOMContentLoaded", function () {
              '<h3>' + s.name + '</h3><p>' + s.text + '</p></article>';
     }).join("");
   }
+
   fillCrew("featured-crew", VIVA.CREW.filter(function (p) { return p.verified; }), 3);
 
   /* The three service rates, taken from the words file. */
