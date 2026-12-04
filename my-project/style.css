@@ -1,24 +1,28 @@
 /* KAPOOR PRIVÉ - one style file for every page.
-   Colours are the brand colours: deep midnight navy, champagne gold, warm ivory.
+   Colours are the royal wedding brand colours: royal maroon, antique gold,
+   ivory cream, deep burgundy and champagne beige.
    Made for phones first. Bigger screens are handled at the bottom. */
 
 :root {
   /* The brand colours */
-  --burgundy: #101b2d;        /* Deep Midnight Navy */
-  --burgundy-panel: #17253b;
-  --burgundy-deep: #0b1421;
-  --gold: #c6a66b;        /* Champagne Gold */
-  --gold-soft: #dcc79b;
-  --gold-dark: #a9884e;
-  --ivory: #faf8f3;       /* Warm Ivory */
-  --beige: #f1ede4;
-  --ink: #292929;         /* Elegant Charcoal */
-  --grey: #6b6b6b;        /* Muted text. The brand sheet says #777777, but
-                             that is only 4.2:1 on ivory. #6b6b6b is 5.0:1,
-                             so it passes the 4.5:1 readability rule. */
-  --on-dark: #b9c1d4;
-  --line: #e4dfd3;
-  --line-dark: #22314a;
+  --maroon: #800020;          /* Royal Maroon - the main brand colour */
+  --maroon-soft: #9c1c3c;
+  --burgundy: #4a1025;        /* Deep Burgundy - footer and dark sections */
+  --burgundy-panel: #5c1730;
+  --burgundy-deep: #35091a;
+  --gold: #c9a44c;            /* Antique Gold - borders and decoration */
+  --gold-soft: #e0c47f;
+  --gold-dark: #a8873a;
+  --ivory: #fff8ed;           /* Ivory Cream - the main background */
+  --beige: #e8d8bd;           /* Champagne Beige - cards and soft panels */
+  --ink: #292929;             /* Elegant Charcoal - headings */
+  --grey: #63564a;            /* Muted text. A warm brown-grey, because the
+                                 theme is warm. It is 6.7:1 on ivory and
+                                 5.1:1 on the beige cards, so it passes the
+                                 4.5:1 readability rule on both. */
+  --on-dark: #d9c4a4;         /* Words on burgundy: 8.9:1 */
+  --line: #e6dcc8;
+  --line-dark: #6b2440;
   --green: #2f8f5b;
   --amber: #b8862a;
   --red: #b23b2e;
@@ -26,17 +30,19 @@
 
   /* Darker versions of the same colours, for small text on light backgrounds.
      The bright gold/green/amber/red are easy to see as shapes, but too light
-     for small words. These pass the 4.5:1 readability rule. */
-  --gold-ink: #6e5a2e;
-  --gold-price: #7a6634;
+     for small words. These pass the 4.5:1 readability rule.
+     Antique gold itself is only 2.2:1 on ivory, so it must never carry
+     small text - use --gold-ink for that instead. */
+  --gold-ink: #6f5518;
+  --gold-price: #7a5c14;
   --amber-ink: #8a6414;
   --green-ink: #1f6b42;
   --red-ink: #9b2f22;
 
-  /* Navy panel that sits behind words placed on top of a photograph.
+  /* Burgundy panel that sits behind words placed on top of a photograph.
      It keeps the words clearly readable whatever the photo looks like. */
-  --panel: rgba(16, 27, 45, .72);
-  --panel-line: rgba(198, 166, 107, .32);
+  --panel: rgba(74, 16, 37, .72);
+  --panel-line: rgba(201, 164, 76, .34);
 }
 
 * { box-sizing: border-box; }
@@ -68,17 +74,17 @@ img { max-width: 100%; }
 .wrap { max-width: 1080px; margin: 0 auto; }
 .section { padding: 56px 20px; }
 .section-tight { padding: 36px 20px; }
-.cream { background: var(--ivory); }
-.cream-2 { background: var(--beige); }
-.navy { background: var(--burgundy); color: var(--on-dark); }
-.navy h1, .navy h2, .navy h3, .navy h4 { color: #fff; }
-.navy p { color: var(--on-dark); }
+.bg-ivory { background: var(--ivory); }
+.bg-beige { background: var(--beige); }
+.dark { background: var(--burgundy); color: var(--on-dark); }
+.dark h1, .dark h2, .dark h3, .dark h4 { color: #fff; }
+.dark p { color: var(--on-dark); }
 .center { text-align: center; }
 .gold { color: var(--gold); }
 .muted { color: var(--grey); }
 .small { font-size: 15px; }
 .fine { font-size: 13.5px; line-height: 1.6; color: var(--grey); }
-.navy .fine { color: #9aa4bd; }
+.dark .fine { color: #c4ab86; }
 .mt0 { margin-top: 0; }
 .mb0 { margin-bottom: 0; }
 
@@ -92,7 +98,7 @@ img { max-width: 100%; }
   font-weight: 700;
   margin-bottom: 10px;
 }
-.navy .eyebrow { color: var(--gold); }
+.dark .eyebrow { color: var(--gold); }
 .hero .eyebrow { color: var(--gold-soft); }
 
 /* Thin gold line under a centred heading */
@@ -108,34 +114,53 @@ img { max-width: 100%; }
 .section-head { text-align: center; max-width: 720px; margin: 0 auto 34px; }
 .section-head p { font-size: 17px; }
 
-/* ---------- Buttons ---------- */
+/* ---------- Buttons ----------
+   Main buttons are royal maroon with ivory words. On hover they turn deep
+   burgundy and lift a little with a soft golden glow. */
 .btn {
   display: inline-block;
   padding: 13px 26px;
   border-radius: 999px;
-  border: 1px solid var(--gold);
-  background: var(--gold);
-  color: var(--burgundy-deep);
+  border: 1px solid var(--maroon);
+  background: var(--maroon);
+  color: var(--ivory);
   font-size: 15.5px;
   font-weight: 700;
   letter-spacing: .3px;
   text-decoration: none;
   cursor: pointer;
   font-family: inherit;
+  transition: background .18s ease, box-shadow .18s ease, transform .18s ease;
 }
-.btn:hover { background: var(--gold-soft); border-color: var(--gold-soft); }
+.btn:hover {
+  background: var(--burgundy);
+  border-color: var(--burgundy);
+  box-shadow: 0 8px 22px rgba(201, 164, 76, .42);
+  transform: translateY(-1px);
+}
+/* Used when a button sits on top of a photograph. */
 .btn-ghost {
   background: transparent;
-  color: #fff;
-  border-color: rgba(194, 170, 87, .75);
+  color: var(--ivory);
+  border-color: rgba(201, 164, 76, .8);
 }
-.btn-ghost:hover { background: rgba(194, 170, 87, .14); border-color: var(--gold); }
+.btn-ghost:hover {
+  background: rgba(201, 164, 76, .18);
+  border-color: var(--gold);
+  box-shadow: 0 8px 22px rgba(201, 164, 76, .3);
+}
+/* The quieter, second-choice button. */
 .btn-line {
   background: transparent;
-  color: var(--burgundy);
-  border-color: var(--burgundy);
+  color: var(--maroon);
+  border-color: var(--maroon);
 }
-.btn-line:hover { background: var(--burgundy); color: #fff; }
+.btn-line:hover {
+  background: var(--maroon);
+  border-color: var(--maroon);
+  color: var(--ivory);
+  box-shadow: 0 8px 22px rgba(128, 0, 32, .26);
+}
 .btn-small { padding: 9px 18px; font-size: 14px; }
 .btn-wide { display: block; width: 100%; text-align: center; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -151,14 +176,15 @@ img { max-width: 100%; }
   justify-content: space-between;
   gap: 12px;
   padding: 13px 20px;
-  background: var(--burgundy-deep);
-  border-bottom: 1px solid var(--line-dark);
+  background: var(--ivory);
+  border-bottom: 1px solid var(--gold);
+  box-shadow: 0 2px 16px rgba(74, 16, 37, .07);
 }
 .logo {
   font-family: Georgia, "Times New Roman", serif;
   font-size: 18px;
   font-weight: 700;
-  color: #fff;
+  color: var(--maroon);
   text-decoration: none;
   letter-spacing: 1.6px;
   white-space: nowrap;
@@ -166,7 +192,7 @@ img { max-width: 100%; }
   align-items: center;
   gap: 10px;
 }
-.logo em { color: var(--gold); font-style: normal; }
+.logo em { color: var(--maroon); font-style: normal; }
 .logo-text { display: block; }
 
 /* The KP monogram. It also becomes the browser tab icon. */
@@ -184,7 +210,7 @@ img { max-width: 100%; }
   font-weight: 700;
   letter-spacing: .5px;
   line-height: 1;
-  color: var(--gold);
+  color: var(--maroon);
 }
 .logo small {
   display: block;
@@ -192,7 +218,7 @@ img { max-width: 100%; }
   font-size: 9.5px;
   letter-spacing: 1.6px;
   text-transform: uppercase;
-  color: #8d97b1;
+  color: var(--grey);
   font-weight: 600;
 }
 .menu-btn {
@@ -206,29 +232,32 @@ img { max-width: 100%; }
   justify-content: space-between;
   cursor: pointer;
 }
-.menu-btn span { display: block; height: 2px; background: var(--gold); border-radius: 2px; }
+.menu-btn span { display: block; height: 2px; background: var(--maroon); border-radius: 2px; }
 .menu {
   display: none;
   position: absolute;
   top: 100%;
   left: 0;
   right: 0;
-  background: var(--burgundy-deep);
-  border-bottom: 1px solid var(--line-dark);
+  background: var(--ivory);
+  border-bottom: 1px solid var(--gold);
+  box-shadow: 0 12px 24px rgba(74, 16, 37, .12);
   padding: 10px 20px 18px;
 }
 .menu.open { display: block; }
 .menu a {
   display: block;
   padding: 11px 0;
-  color: #dfe4ef;
+  color: var(--maroon);
   text-decoration: none;
   font-size: 16px;
-  border-bottom: 1px solid #232a45;
+  border-bottom: 1px solid var(--line);
 }
 .menu a:last-child { border-bottom: 0; }
-.menu a.active { color: var(--gold); }
-.menu a.menu-join { color: var(--gold); font-weight: 700; }
+/* A golden underline appears under the words on hover. */
+.menu a:hover { color: var(--gold-ink); border-bottom-color: var(--gold); }
+.menu a.active { color: var(--gold-ink); border-bottom-color: var(--gold); }
+.menu a.menu-join { color: var(--maroon); font-weight: 700; }
 
 /* ---------- Photography ----------
    Every photo sits in a <picture class="media"> behind the words.
@@ -252,7 +281,7 @@ img { max-width: 100%; }
 .hero {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(165deg, #1f2640 0%, #171d33 62%, #101427 100%);
+  background: linear-gradient(165deg, #5c1730 0%, #45101f 62%, #35091a 100%);
   color: var(--on-dark);
   padding: 76px 20px 68px;
   text-align: center;
@@ -266,7 +295,7 @@ img { max-width: 100%; }
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(180deg, rgba(23,29,51,.30) 0%, rgba(23,29,51,.42) 45%, rgba(14,18,35,.74) 100%);
+  background: linear-gradient(180deg, rgba(74,16,37,.30) 0%, rgba(74,16,37,.42) 45%, rgba(45,7,22,.74) 100%);
 }
 .hero .wrap {
   position: relative;
@@ -277,7 +306,7 @@ img { max-width: 100%; }
   border-radius: var(--radius);
   padding: 36px 22px 30px;
 }
-.hero h1, .hero .lead, .hero .eyebrow, .hero-trust { text-shadow: 0 2px 14px rgba(10,13,25,.7), 0 1px 3px rgba(10,13,25,.8); }
+.hero h1, .hero .lead, .hero .eyebrow, .hero-trust { text-shadow: 0 2px 14px rgba(40,6,20,.7), 0 1px 3px rgba(40,6,20,.8); }
 /* On a phone, show the middle of the photo, not the sky. */
 @media (max-width: 719px) {
   .hero .media img { object-position: center 58%; }
@@ -297,7 +326,7 @@ img { max-width: 100%; }
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(180deg, rgba(23,29,51,.30) 0%, rgba(16,20,39,.56) 100%);
+  background: linear-gradient(180deg, rgba(74,16,37,.30) 0%, rgba(53,9,26,.56) 100%);
 }
 .band .wrap {
   position: relative;
@@ -309,8 +338,8 @@ img { max-width: 100%; }
   padding: 30px 22px 26px;
 }
 .band h2 { color: #fff; }
-.band h2, .band p, .band .eyebrow { text-shadow: 0 2px 14px rgba(10,13,25,.7), 0 1px 3px rgba(10,13,25,.8); }
-.band p { color: #dde2ee; }
+.band h2, .band p, .band .eyebrow { text-shadow: 0 2px 14px rgba(40,6,20,.7), 0 1px 3px rgba(40,6,20,.8); }
+.band p { color: #e0d3bb; }
 .band .eyebrow { color: var(--gold-soft); }
 .band-tall { padding: 96px 20px; }
 
@@ -336,7 +365,7 @@ img { max-width: 100%; }
   right: 0;
   bottom: 0;
   padding: 52px 16px 14px;
-  background: linear-gradient(180deg, rgba(16,20,39,0) 0%, rgba(16,20,39,.62) 34%, rgba(16,20,39,.95) 100%);
+  background: linear-gradient(180deg, rgba(53,9,26,0) 0%, rgba(53,9,26,.62) 34%, rgba(53,9,26,.95) 100%);
   color: #fff;
   text-align: left;
 }
@@ -346,7 +375,7 @@ img { max-width: 100%; }
   font-size: 18px;
   margin-bottom: 2px;
 }
-.photo-card figcaption span { font-size: 13.5px; color: #dde2ee; }
+.photo-card figcaption span { font-size: 13.5px; color: #e0d3bb; }
 
 /* ---------- Photo beside words ---------- */
 .split { display: grid; gap: 24px; align-items: center; }
@@ -365,7 +394,7 @@ img { max-width: 100%; }
 }
 .hero h1 { color: #fff; font-size: 38px; letter-spacing: .4px; }
 .hero h1 span { display: block; color: var(--gold); }
-.hero .lead { font-size: 17.5px; max-width: 640px; margin: 0 auto 26px; color: #c6cde0; }
+.hero .lead { font-size: 17.5px; max-width: 640px; margin: 0 auto 26px; color: #dcc9ab; }
 .hero-trust {
   display: flex;
   flex-wrap: wrap;
@@ -377,7 +406,7 @@ img { max-width: 100%; }
   font-size: 13px;
   letter-spacing: .8px;
   text-transform: uppercase;
-  color: #d5dbe8;
+  color: #cdb694;
 }
 
 /* ---------- Cards ---------- */
@@ -388,8 +417,8 @@ img { max-width: 100%; }
   padding: 24px;
 }
 .card + .card { margin-top: 16px; }
-.card-quiet { background: var(--beige); border-color: #e6e1d3; }
-.navy .card { background: var(--burgundy-panel); border-color: var(--line-dark); }
+.card-quiet { background: var(--beige); border-color: #dccdb0; }
+.dark .card { background: var(--burgundy-panel); border-color: var(--line-dark); }
 
 .grid { display: grid; gap: 16px; }
 .grid-2, .grid-3, .grid-4 { display: grid; gap: 16px; }
@@ -548,7 +577,7 @@ textarea { min-height: 110px; resize: vertical; }
   border-radius: 50%;
   background: var(--gold);
 }
-.navy .ticks li { color: var(--on-dark); }
+.dark .ticks li { color: var(--on-dark); }
 
 /* ---------- Message boxes ---------- */
 .note {
@@ -578,7 +607,7 @@ textarea { min-height: 110px; resize: vertical; }
   display: block;
   padding: 10px 12px;
   border-radius: 9px;
-  color: #dbe0ec;
+  color: #cdb694;
   text-decoration: none;
   font-size: 15px;
   border: 1px solid transparent;
@@ -635,13 +664,13 @@ textarea { min-height: 110px; resize: vertical; }
 /* ---------- Footer ---------- */
 .foot {
   background: var(--burgundy-deep);
-  color: #9aa4bd;
+  color: #c4ab86;
   padding: 44px 20px 30px;
   font-size: 15px;
   border-top: 1px solid var(--line-dark);
 }
 .foot h4 { color: #fff; font-size: 14px; letter-spacing: 1.6px; text-transform: uppercase; margin-bottom: 12px; }
-.foot a { display: block; color: #b9c1d4; text-decoration: none; padding: 5px 0; }
+.foot a { display: block; color: #c4ab86; text-decoration: none; padding: 5px 0; }
 .foot a:hover { color: var(--gold); }
 .foot-cols { display: grid; gap: 26px; }
 .foot-bottom {
@@ -688,7 +717,8 @@ textarea { min-height: 110px; resize: vertical; }
     gap: 22px;
     align-items: center;
   }
-  .menu a { border: 0; padding: 4px 0; font-size: 15px; }
+  .menu a { padding: 4px 0; font-size: 15px; border-bottom: 2px solid transparent; }
+  .menu a:hover, .menu a.active { border-bottom-color: var(--gold); color: var(--gold-ink); }
   .grid-3 { grid-template-columns: repeat(3, 1fr); }
   .grid-4 { grid-template-columns: repeat(4, 1fr); }
   .stats { grid-template-columns: repeat(4, 1fr); }
