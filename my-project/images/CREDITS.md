@@ -1,6 +1,17 @@
 # Photograph credits
 
-All photographs on this website come from **Pexels** (https://www.pexels.com).
+## Your own photograph
+
+`punjab.jpg` / `punjab.webp` is **your own photograph**, taken at a real Punjabi
+wedding. The original camera file is kept safely in `source/DSC02277.JPG`.
+
+The web version has all camera information removed (date, camera model, lens),
+so nothing private travels with it. Remember that everything in this folder
+goes online, so this photo is visible to anyone who opens the website.
+
+## Photographs from Pexels
+
+Every other photograph comes from **Pexels** (https://www.pexels.com).
 
 The Pexels licence allows free use, including for business, and does not require
 credit. We list the sources here anyway, so you always know where each picture
@@ -8,19 +19,19 @@ came from.
 
 | File | Pexels photo page |
 |---|---|
-| hero | https://www.pexels.com/photo/33485965/ |
+| hero | https://www.pexels.com/photo/39899518/ |
 | wedding | https://www.pexels.com/photo/34079355/ |
-| featured | https://www.pexels.com/photo/33485963/ |
+| featured | https://www.pexels.com/photo/8155771/ |
 | explore | https://www.pexels.com/photo/33417234/ |
-| join | https://www.pexels.com/photo/31307953/ |
-| corporate | https://www.pexels.com/photo/10970549/ |
+| join | https://www.pexels.com/photo/17262009/ |
+| corporate | https://www.pexels.com/photo/34840172/ |
 | family | https://www.pexels.com/photo/33078529/ |
-| celebration | https://www.pexels.com/photo/36818416/ |
-| punjab | https://www.pexels.com/photo/39899515/ |
+| celebration | https://www.pexels.com/photo/35457634/ |
+| punjab | your own photograph (see above) |
 | rajasthan | https://www.pexels.com/photo/33726144/ |
-| delhi | https://www.pexels.com/photo/20499528/ |
-| destinations | https://www.pexels.com/photo/39797467/ |
-| cta | https://www.pexels.com/photo/33485971/ |
+| delhi | https://www.pexels.com/photo/16137163/ |
+| destinations | https://www.pexels.com/photo/33361418/ |
+| cta | https://www.pexels.com/photo/24334592/ |
 
 ## Two rules we keep
 

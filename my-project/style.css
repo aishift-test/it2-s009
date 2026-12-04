@@ -20,6 +20,20 @@
   --amber: #b8862a;
   --red: #b23b2e;
   --radius: 14px;
+
+  /* Darker versions of the same colours, for small text on light backgrounds.
+     The bright gold/green/amber/red are easy to see as shapes, but too light
+     for small words. These pass the 4.5:1 readability rule. */
+  --gold-ink: #7a6529;
+  --gold-price: #9a8339;
+  --amber-ink: #8a6414;
+  --green-ink: #1f6b42;
+  --red-ink: #9b2f22;
+
+  /* Navy panel that sits behind words placed on top of a photograph.
+     It keeps the words clearly readable whatever the photo looks like. */
+  --panel: rgba(18, 23, 42, .72);
+  --panel-line: rgba(194, 170, 87, .32);
 }
 
 * { box-sizing: border-box; }
@@ -45,7 +59,7 @@ h2 { font-size: 27px; }
 h3 { font-size: 20px; }
 h4 { font-size: 17px; margin-bottom: 8px; }
 p { margin: 0 0 14px; }
-a { color: var(--gold-dark); }
+a { color: var(--gold-ink); }
 img { max-width: 100%; }
 
 .wrap { max-width: 1080px; margin: 0 auto; }
@@ -71,11 +85,12 @@ img { max-width: 100%; }
   font-size: 12px;
   letter-spacing: 2.4px;
   text-transform: uppercase;
-  color: var(--gold-dark);
+  color: var(--gold-ink);
   font-weight: 700;
   margin-bottom: 10px;
 }
-.navy .eyebrow, .hero .eyebrow { color: var(--gold); }
+.navy .eyebrow { color: var(--gold); }
+.hero .eyebrow { color: var(--gold-soft); }
 
 /* Thin gold line under a centred heading */
 .rule {
@@ -218,16 +233,26 @@ img { max-width: 100%; }
   text-align: center;
   border-bottom: 1px solid var(--line-dark);
 }
-/* Soft navy wash so the words stay easy to read on any photo. */
+/* A light navy wash over the whole photo, then a stronger navy panel
+   behind the words. The photo stays visible around the panel, and the
+   words sit on solid colour, so they are always easy to read. */
 .hero::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(180deg, rgba(23,29,51,.44) 0%, rgba(23,29,51,.54) 42%, rgba(14,18,35,.86) 100%);
+  background: linear-gradient(180deg, rgba(23,29,51,.30) 0%, rgba(23,29,51,.42) 45%, rgba(14,18,35,.74) 100%);
 }
-.hero .wrap { position: relative; z-index: 2; }
-.hero h1, .hero .lead, .hero .eyebrow, .hero-trust { text-shadow: 0 2px 16px rgba(10,13,25,.85), 0 1px 3px rgba(10,13,25,.9); }
+.hero .wrap {
+  position: relative;
+  z-index: 2;
+  max-width: 880px;
+  background: var(--panel);
+  border: 1px solid var(--panel-line);
+  border-radius: var(--radius);
+  padding: 36px 22px 30px;
+}
+.hero h1, .hero .lead, .hero .eyebrow, .hero-trust { text-shadow: 0 2px 14px rgba(10,13,25,.7), 0 1px 3px rgba(10,13,25,.8); }
 /* On a phone, show the middle of the photo, not the sky. */
 @media (max-width: 719px) {
   .hero .media img { object-position: center 58%; }
@@ -247,13 +272,21 @@ img { max-width: 100%; }
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(180deg, rgba(23,29,51,.52) 0%, rgba(16,20,39,.76) 100%);
+  background: linear-gradient(180deg, rgba(23,29,51,.30) 0%, rgba(16,20,39,.56) 100%);
 }
-.band .wrap { position: relative; z-index: 2; max-width: 760px; }
+.band .wrap {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  background: var(--panel);
+  border: 1px solid var(--panel-line);
+  border-radius: var(--radius);
+  padding: 30px 22px 26px;
+}
 .band h2 { color: #fff; }
-.band h2, .band p, .band .eyebrow { text-shadow: 0 2px 16px rgba(10,13,25,.85), 0 1px 3px rgba(10,13,25,.9); }
-.band p { color: #d8dde9; }
-.band .eyebrow { color: var(--gold); }
+.band h2, .band p, .band .eyebrow { text-shadow: 0 2px 14px rgba(10,13,25,.7), 0 1px 3px rgba(10,13,25,.8); }
+.band p { color: #dde2ee; }
+.band .eyebrow { color: var(--gold-soft); }
 .band-tall { padding: 96px 20px; }
 
 /* ---------- Photo card ---------- */
@@ -277,8 +310,8 @@ img { max-width: 100%; }
   left: 0;
   right: 0;
   bottom: 0;
-  padding: 44px 16px 14px;
-  background: linear-gradient(180deg, rgba(16,20,39,0) 0%, rgba(16,20,39,.90) 100%);
+  padding: 52px 16px 14px;
+  background: linear-gradient(180deg, rgba(16,20,39,0) 0%, rgba(16,20,39,.62) 34%, rgba(16,20,39,.95) 100%);
   color: #fff;
   text-align: left;
 }
@@ -288,7 +321,7 @@ img { max-width: 100%; }
   font-size: 18px;
   margin-bottom: 2px;
 }
-.photo-card figcaption span { font-size: 13.5px; color: #c9d0e0; }
+.photo-card figcaption span { font-size: 13.5px; color: #dde2ee; }
 
 /* ---------- Photo beside words ---------- */
 .split { display: grid; gap: 24px; align-items: center; }
@@ -315,11 +348,11 @@ img { max-width: 100%; }
   gap: 8px 22px;
   margin-top: 30px;
   padding-top: 22px;
-  border-top: 1px solid var(--line-dark);
+  border-top: 1px solid var(--panel-line);
   font-size: 13px;
   letter-spacing: .8px;
   text-transform: uppercase;
-  color: #8d97b1;
+  color: #d5dbe8;
 }
 
 /* ---------- Cards ---------- */
@@ -346,7 +379,7 @@ img { max-width: 100%; }
 }
 .svc h3 { font-size: 19px; margin-bottom: 6px; }
 .svc p { font-size: 15.5px; margin: 0; }
-.svc .svc-line { font-size: 13px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--gold-dark); font-weight: 700; }
+.svc .svc-line { font-size: 13px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--gold-ink); font-weight: 700; }
 
 /* Crew card */
 .crew-card {
@@ -392,9 +425,9 @@ img { max-width: 100%; }
   background: var(--cream-2);
   color: var(--grey);
 }
-.badge-verified { border-color: #bfdcc9; background: #eaf6ee; color: var(--green); }
-.badge-review { border-color: #e8d8b0; background: #fbf4e2; color: var(--amber); }
-.badge-gold { border-color: var(--gold); background: #faf6e9; color: var(--gold-dark); }
+.badge-verified { border-color: #a9d3b8; background: #eaf6ee; color: var(--green-ink); }
+.badge-review { border-color: #ddc98f; background: #fbf4e2; color: var(--amber-ink); }
+.badge-gold { border-color: var(--gold); background: #faf6e9; color: var(--gold-ink); }
 .badge-navy { border-color: var(--navy); background: var(--navy); color: #fff; }
 
 /* Big price on a rate card */
@@ -402,7 +435,7 @@ img { max-width: 100%; }
   font-family: Georgia, "Times New Roman", serif;
   font-size: 38px;
   font-weight: 700;
-  color: var(--gold-dark);
+  color: var(--gold-price);
   margin: 6px 0 0;
   line-height: 1.1;
 }
@@ -444,12 +477,12 @@ img { max-width: 100%; }
   border: 1px solid;
   white-space: nowrap;
 }
-.s-sent      { color: #3d5a92; background: #eef2fa; border-color: #ccd8ee; }
-.s-await     { color: var(--amber); background: #fbf4e2; border-color: #e8d8b0; }
-.s-accepted  { color: #2c6f8f; background: #e9f4f8; border-color: #c4e0ea; }
-.s-confirmed { color: var(--green); background: #eaf6ee; border-color: #bfdcc9; }
-.s-done      { color: #5b5470; background: #f1eef8; border-color: #ddd6ee; }
-.s-withdrawn { color: var(--red); background: #fbeeec; border-color: #eccbc6; }
+.s-sent      { color: #33507f; background: #eef2fa; border-color: #c3d1ec; }
+.s-await     { color: var(--amber-ink); background: #fbf4e2; border-color: #ddc98f; }
+.s-accepted  { color: #1f5b78; background: #e9f4f8; border-color: #b3d8e6; }
+.s-confirmed { color: var(--green-ink); background: #eaf6ee; border-color: #a9d3b8; }
+.s-done      { color: #4a4462; background: #f1eef8; border-color: #d6cde9; }
+.s-withdrawn { color: var(--red-ink); background: #fbeeec; border-color: #e8c2bc; }
 
 /* ---------- Forms ---------- */
 .field { margin-bottom: 16px; }
