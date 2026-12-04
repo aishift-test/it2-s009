@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crew Member Profile &mdash; VIVA CREW</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="topbar">
+  <a class="logo" href="index.html">VIVA <em>CREW</em><small>Luxury Event Hospitality</small></a>
+  <button class="menu-btn" id="menu-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+  <div class="menu" id="menu">
+    <a href="index.html">Home</a>
+    <a href="find-crew.html">Explore Our Crew</a>
+    <a href="index.html#services">Services</a>
+    <a href="join.html" class="menu-join">Join VIVA CREW</a>
+    <a href="login.html">Welcome Back</a>
+  </div>
+</nav>
+
+<section class="section cream">
+  <div class="wrap">
+    <p class="fine"><a href="find-crew.html">Explore Our Crew</a> &nbsp;&rsaquo;&nbsp; Crew Member Profile</p>
+
+    <div class="panel" id="profile-head"></div>
+
+    <div class="grid grid-2">
+      <div>
+        <div class="panel">
+          <div class="panel-head"><h3>About This Crew Member</h3></div>
+          <p id="about-text"></p>
+          <h4>Service Categories</h4>
+          <div id="tag-list" style="margin-bottom:18px"></div>
+          <h4>Experience</h4>
+          <p class="mb0" id="exp-text"></p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Guest Feedback</h3>
+            <p class="fine mb0">From completed events</p>
+          </div>
+          <div class="note note-soft">
+            <b>&ldquo;Warm, calm and completely dependable.&rdquo;</b><br>
+            <span class="fine">Signature wedding &middot; Mumbai</span>
+          </div>
+          <div class="note note-soft">
+            <b>&ldquo;Our guests were looked after beautifully all evening.&rdquo;</b><br>
+            <span class="fine">Corporate reception &middot; Delhi NCR</span>
+          </div>
+          <p class="fine mb0">Guest feedback is shown only after an event is marked as an Experience Completed.</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel">
+          <div class="panel-head"><h3>Transparent Service Rates</h3></div>
+          <p class="fine">Choose exceptional professionals according to your event requirements and preferred budget.</p>
+          <div class="rates" id="rate-box"></div>
+          <p class="fine" style="margin-top:14px">Rates are set by the Crew Member. A separate Service Facilitation Fee applies to confirmed bookings and is always shown before you confirm.</p>
+          <div class="btn-row" style="margin-top:16px">
+            <a class="btn btn-wide" id="book-btn" href="book.html">Send Booking Invitation</a>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3>Your Trust Matters to Us.</h3></div>
+          <p id="verify-text"></p>
+          <p class="fine mb0">Identity verification confirms a person's identity. It does not by itself guarantee professional qualifications or background clearance.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3>Availability</h3></div>
+          <p class="mb0" id="avail-text"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div><h4>VIVA CREW</h4><p class="small">Exceptional People. Unforgettable Events.</p></div>
+      <div>
+        <h4>For Event Hosts</h4>
+        <a href="find-crew.html">Explore Our Crew</a>
+        <a href="book.html">Send Booking Invitation</a>
+        <a href="host-dashboard.html">Event Host Dashboard</a>
+        <a href="checkout.html">Secure Checkout</a>
+      </div>
+      <div>
+        <h4>For Crew Members</h4>
+        <a href="join.html">Join VIVA CREW</a>
+        <a href="login.html">Welcome Back</a>
+        <a href="crew-dashboard.html">Crew Member Dashboard</a>
+        <a href="portal.html">Management Portal</a>
+      </div>
+    </div>
+    <div class="foot-bottom"><span>&copy; VIVA CREW</span><span>Your Trust Matters to Us.</span></div>
+  </div>
+</footer>
+
+<script src="content.js"></script>
+<script src="app.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var wanted = new URLSearchParams(location.search).get("id");
+  var person = VIVA.CREW.filter(function (p) { return p.id === wanted; })[0] || VIVA.CREW[0];
+  var initials = person.name.split(" ").map(function (w) { return w.charAt(0); }).join("");
+
+  var verified = person.verified
+    ? '<span class="badge badge-verified">' + VIVA.VERIFY_STATUS.verified + '</span>'
+    : '<span class="badge badge-review">' + VIVA.VERIFY_STATUS.review + '</span>';
+
+  document.getElementById("profile-head").innerHTML =
+    '<div class="crew-top">' +
+      '<div class="avatar avatar-lg">' + initials + '</div>' +
+      '<div>' +
+        '<h2 style="margin-bottom:4px">' + person.name + '</h2>' +
+        '<p class="crew-role">' + person.role + '</p>' +
+        '<p class="crew-role">' + person.city + ' &middot; ' + person.exp + ' experience</p>' +
+        '<p style="margin:8px 0 0">' + verified +
+          ' <span class="badge badge-gold">&#9733; ' + person.rating + ' guest rating</span>' +
+          ' <span class="badge">' + person.events + ' events completed</span></p>' +
+      '</div>' +
+    '</div>';
+
+  document.getElementById("about-text").textContent =
+    person.name + " works with VIVA CREW as a " + person.role + ", based in " + person.city +
+    ". With " + person.exp + " of event experience and " + person.events +
+    " completed events, " + person.name.split(" ")[0] +
+    " is known for quiet attentiveness, polished presentation and a genuinely warm manner with guests.";
+
+  document.getElementById("tag-list").innerHTML = person.tags.map(function (t) {
+    return '<span class="badge badge-gold" style="margin-right:6px">' + t + '</span>';
+  }).join("");
+
+  document.getElementById("exp-text").textContent =
+    person.exp + " of professional event and hospitality experience, with " + person.events + " completed events.";
+
+  document.getElementById("rate-box").innerHTML =
+    '<div class="rate-row"><span>' + VIVA.TERMS.hourlyRate + '</span><b>' + VIVA.rupees(person.hourly) + '</b></div>' +
+    '<div class="rate-row"><span>' + VIVA.TERMS.halfShiftRate + '</span><b>' + VIVA.rupees(person.half) + '</b></div>' +
+    '<div class="rate-row"><span>' + VIVA.TERMS.fullShiftRate + '</span><b>' + VIVA.rupees(person.full) + '</b></div>';
+
+  document.getElementById("verify-text").textContent = person.verified
+    ? "This Crew Member's identity has been verified by VIVA CREW. " + VIVA.TERMS.verificationLine
+    : "This Crew Member's profile is currently Under Review. Identity verification is in progress, so this profile is not shown as verified.";
+
+  document.getElementById("avail-text").textContent = person.verified
+    ? "Available for bookings on most weekends and evenings. Send a booking invitation with your event date and we will confirm availability."
+    : "Availability is confirmed once identity verification is complete.";
+
+  document.getElementById("book-btn").href = "book.html?id=" + person.id;
+});
+</script>
+</body>
+</html>

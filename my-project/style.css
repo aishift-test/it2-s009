@@ -75,7 +75,7 @@ img { max-width: 100%; }
   font-weight: 700;
   margin-bottom: 10px;
 }
-.navy .eyebrow { color: var(--gold); }
+.navy .eyebrow, .hero .eyebrow { color: var(--gold); }
 
 /* Thin gold line under a centred heading */
 .rule {
@@ -306,7 +306,7 @@ img { max-width: 100%; }
   background: #fff;
 }
 .rate-row:last-child { border-bottom: 0; }
-.rate-row span:first-child { color: var(--grey); }
+.rate-row > span:first-child:not(.status) { color: var(--grey); }
 .rate-row b { color: var(--ink); font-family: Georgia, serif; font-size: 16px; }
 
 /* ---------- Status pills ---------- */
@@ -471,6 +471,11 @@ textarea { min-height: 110px; resize: vertical; }
   flex-wrap: wrap;
   gap: 8px 18px;
   justify-content: space-between;
+}
+
+/* On phones, wide tables scroll sideways instead of squashing. */
+@media (max-width: 719px) {
+  .table { display: block; overflow-x: auto; white-space: nowrap; }
 }
 
 /* ---------- Bigger screens ---------- */

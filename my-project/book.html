@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Send Booking Invitation &mdash; VIVA CREW</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="topbar">
+  <a class="logo" href="index.html">VIVA <em>CREW</em><small>Luxury Event Hospitality</small></a>
+  <button class="menu-btn" id="menu-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+  <div class="menu" id="menu">
+    <a href="index.html">Home</a>
+    <a href="find-crew.html">Explore Our Crew</a>
+    <a href="index.html#services">Services</a>
+    <a href="join.html" class="menu-join">Join VIVA CREW</a>
+    <a href="login.html">Welcome Back</a>
+  </div>
+</nav>
+
+<header class="hero" style="padding:46px 20px 42px">
+  <div class="wrap">
+    <span class="eyebrow">Crew Booking</span>
+    <h1 style="font-size:32px">Send Booking Invitation</h1>
+    <p class="lead">Tell us about your celebration. We will pass your invitation to the professionals you have chosen.</p>
+  </div>
+</header>
+
+<section class="section cream">
+  <div class="wrap">
+    <div class="grid grid-2">
+
+      <div class="panel">
+        <div class="panel-head"><h3>Your Event Requirements</h3></div>
+
+        <form id="book-form">
+          <div class="form-row">
+            <div class="field">
+              <label for="host-name">Your Name</label>
+              <input type="text" id="host-name" required placeholder="The Event Host's name">
+            </div>
+            <div class="field">
+              <label for="host-phone">Mobile Number</label>
+              <input type="tel" id="host-phone" required placeholder="So we can confirm details">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="event-type">Type of Celebration</label>
+            <select id="event-type">
+              <option>Signature Wedding</option>
+              <option>Corporate Event</option>
+              <option>Private Celebration</option>
+              <option>Family Gathering</option>
+              <option>Other Occasion</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="event-date">Event Date</label>
+              <input type="date" id="event-date" required>
+            </div>
+            <div class="field">
+              <label for="event-city">City</label>
+              <input type="text" id="event-city" required placeholder="Where the event will be held">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="guest-count">Number of Guests</label>
+              <input type="number" id="guest-count" min="1" placeholder="For example: 150">
+            </div>
+            <div class="field">
+              <label for="crew-count">Crew Members Needed</label>
+              <input type="number" id="crew-count" min="1" value="1">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="shift">Preferred Service Duration</label>
+            <select id="shift">
+              <option value="full">Full-Shift Service</option>
+              <option value="half">Half-Shift Service</option>
+              <option value="hourly">Hourly Service</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="notes">Anything We Should Know</label>
+            <textarea id="notes" placeholder="Guest requirements, timings, family assistance needs, or a note for the crew."></textarea>
+          </div>
+
+          <button class="btn btn-wide" type="submit" data-btn="submitBooking">Send Booking Invitation</button>
+        </form>
+
+        <div class="note note-ok hide" id="book-done" style="margin-top:18px">
+          <b>Your event invitation has been sent successfully.</b><br>
+          <span class="fine">The Crew Members you invited will see it in their Event Invitations. You can follow every step from your Event Host Dashboard.</span>
+          <div class="btn-row" style="margin-top:12px">
+            <a class="btn btn-line btn-small" href="host-dashboard.html">Open Event Host Dashboard</a>
+            <a class="btn btn-line btn-small" href="checkout.html">Proceed to Secure Checkout</a>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel">
+          <div class="panel-head"><h3>Your Selected Crew</h3></div>
+          <div id="selected-crew"></div>
+          <p class="fine" style="margin-top:14px">Rates are set by each Crew Member. A separate Service Facilitation Fee applies to confirmed bookings and is always shown before you confirm.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3>What Happens Next</h3></div>
+          <div class="rates">
+            <div class="rate-row"><span><span class="status s-sent">Invitation Sent</span></span><span class="fine">We pass your invitation on</span></div>
+            <div class="rate-row"><span><span class="status s-await">Awaiting Response</span></span><span class="fine">The crew member reviews it</span></div>
+            <div class="rate-row"><span><span class="status s-accepted">Accepted</span></span><span class="fine">They agree to join your event</span></div>
+            <div class="rate-row"><span><span class="status s-confirmed">Confirmed</span></span><span class="fine">Your crew is secured</span></div>
+            <div class="rate-row"><span><span class="status s-done">Experience Completed</span></span><span class="fine">You may leave guest feedback</span></div>
+          </div>
+          <p class="fine" style="margin-top:12px">A booking can also be closed at any time as a Booking Withdrawal.</p>
+        </div>
+
+        <div class="panel card-quiet">
+          <div class="panel-head"><h3>Special Family Assistance</h3></div>
+          <p class="mb0">Because Your Family Deserves to Enjoy Every Moment. Mention your family's needs in the notes above and we will arrange the right support.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div><h4>VIVA CREW</h4><p class="small">Exceptional People. Unforgettable Events.</p></div>
+      <div>
+        <h4>For Event Hosts</h4>
+        <a href="find-crew.html">Explore Our Crew</a>
+        <a href="book.html">Send Booking Invitation</a>
+        <a href="host-dashboard.html">Event Host Dashboard</a>
+        <a href="checkout.html">Secure Checkout</a>
+      </div>
+      <div>
+        <h4>For Crew Members</h4>
+        <a href="join.html">Join VIVA CREW</a>
+        <a href="login.html">Welcome Back</a>
+        <a href="crew-dashboard.html">Crew Member Dashboard</a>
+        <a href="portal.html">Management Portal</a>
+      </div>
+    </div>
+    <div class="foot-bottom"><span>&copy; VIVA CREW</span><span>Your event invitation has been sent successfully.</span></div>
+  </div>
+</footer>
+
+<script src="content.js"></script>
+<script src="app.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var wanted = new URLSearchParams(location.search).get("id");
+  var person = VIVA.CREW.filter(function (p) { return p.id === wanted; })[0] || VIVA.CREW[0];
+  var initials = person.name.split(" ").map(function (w) { return w.charAt(0); }).join("");
+
+  document.getElementById("selected-crew").innerHTML =
+    '<div class="crew-top">' +
+      '<div class="avatar">' + initials + '</div>' +
+      '<div><h4 style="margin:0">' + person.name + '</h4>' +
+      '<p class="crew-role mb0">' + person.role + ' &middot; ' + person.city + '</p></div>' +
+    '</div>' +
+    '<div class="rates" style="margin-top:14px">' +
+      '<div class="rate-row"><span>' + VIVA.TERMS.hourlyRate + '</span><b>' + VIVA.rupees(person.hourly) + '</b></div>' +
+      '<div class="rate-row"><span>' + VIVA.TERMS.halfShiftRate + '</span><b>' + VIVA.rupees(person.half) + '</b></div>' +
+      '<div class="rate-row"><span>' + VIVA.TERMS.fullShiftRate + '</span><b>' + VIVA.rupees(person.full) + '</b></div>' +
+    '</div>';
+
+  document.getElementById("book-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    var shift = document.getElementById("shift").value;
+    var rate = shift === "hourly" ? person.hourly : (shift === "half" ? person.half : person.full);
+
+    saveBooking({
+      crew: person.name,
+      crewId: person.id,
+      eventType: document.getElementById("event-type").value,
+      date: document.getElementById("event-date").value,
+      city: document.getElementById("event-city").value,
+      guests: document.getElementById("guest-count").value,
+      shift: shift,
+      rate: rate,
+      status: VIVA.BOOKING_STATUS.invitationSent
+    });
+
+    var done = document.getElementById("book-done");
+    done.classList.remove("hide");
+    done.scrollIntoView({ behavior: "smooth" });
+  });
+});
+</script>
+</body>
+</html>

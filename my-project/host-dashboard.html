@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Event Host Dashboard &mdash; VIVA CREW</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="topbar">
+  <a class="logo" href="index.html">VIVA <em>CREW</em><small>Luxury Event Hospitality</small></a>
+  <button class="menu-btn" id="menu-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+  <div class="menu" id="menu">
+    <a href="index.html">Home</a>
+    <a href="find-crew.html">Explore Our Crew</a>
+    <a href="index.html#services">Services</a>
+    <a href="join.html" class="menu-join">Join VIVA CREW</a>
+    <a href="login.html">Welcome Back</a>
+  </div>
+</nav>
+
+<section class="section-tight cream" style="padding-top:30px">
+  <div class="wrap">
+    <span class="eyebrow">Event Host Dashboard</span>
+    <h1 style="font-size:29px">Welcome to Your Event Experience.</h1>
+    <p class="mb0">Everything you need to organize your event crew, manage your bookings, and create unforgettable celebrations.</p>
+  </div>
+</section>
+
+<section class="section cream" style="padding-top:0">
+  <div class="wrap">
+    <div class="dash">
+
+      <aside class="dash-side">
+        <h3>Menu</h3>
+        <a class="side-link active" href="#" data-panel="events">My Events</a>
+        <a class="side-link" href="#" data-panel="crew">My Crew</a>
+        <a class="side-link" href="#" data-panel="upcoming">Upcoming Celebrations</a>
+        <a class="side-link" href="#" data-panel="previous">Previous Bookings</a>
+        <a class="side-link" href="#" data-panel="saved">Saved Professionals</a>
+        <a class="side-link" href="#" data-panel="invitations">Event Invitations</a>
+        <a class="side-link" href="#" data-panel="payments">Secure Payments</a>
+        <a class="side-link" href="#" data-panel="reviews">Reviews &amp; Experiences</a>
+        <a class="side-link" href="#" data-panel="preferences">Personal Preferences</a>
+        <a class="side-link" href="#" data-panel="assistance">Guest Assistance</a>
+      </aside>
+
+      <div>
+
+        <!-- My Events -->
+        <div class="panel dash-panel" id="panel-events">
+          <div class="panel-head">
+            <h3>My Events</h3>
+            <a class="btn btn-line btn-small" href="find-crew.html">Book Your Crew</a>
+          </div>
+          <div class="stats">
+            <div class="stat"><span class="stat-num" id="stat-upcoming">2</span><span class="stat-label">Upcoming Celebrations</span></div>
+            <div class="stat"><span class="stat-num">6</span><span class="stat-label">Crew Members Booked</span></div>
+            <div class="stat"><span class="stat-num">4</span><span class="stat-label">Previous Bookings</span></div>
+            <div class="stat"><span class="stat-num">&#8377;0</span><span class="stat-label">Outstanding Balance</span></div>
+          </div>
+          <p class="note note-soft" style="margin-top:18px">Your event invitations are listed under Event Invitations. Every status shown there is the real status of that booking.</p>
+        </div>
+
+        <!-- My Crew -->
+        <div class="panel dash-panel hide" id="panel-crew">
+          <div class="panel-head"><h3>My Crew</h3><p class="fine mb0">One Celebration. One Perfectly Coordinated Team.</p></div>
+          <div class="grid grid-2" id="my-crew"></div>
+        </div>
+
+        <!-- Upcoming Celebrations -->
+        <div class="panel dash-panel hide" id="panel-upcoming">
+          <div class="panel-head"><h3>Upcoming Celebrations</h3></div>
+          <table class="table">
+            <thead><tr><th>Celebration</th><th>Date</th><th>City</th><th>Crew</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Signature Wedding</td><td>14 February</td><td>Mumbai</td><td>4</td><td><span class="status s-confirmed">Confirmed</span></td></tr>
+              <tr><td>Corporate Reception</td><td>2 March</td><td>Delhi NCR</td><td>2</td><td><span class="status s-accepted">Accepted</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Previous Bookings -->
+        <div class="panel dash-panel hide" id="panel-previous">
+          <div class="panel-head"><h3>Previous Bookings</h3><p class="fine mb0">Your Event History</p></div>
+          <table class="table">
+            <thead><tr><th>Celebration</th><th>Date</th><th>Crew Member</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Anniversary Dinner</td><td>9 January</td><td>Priya Nair</td><td><span class="status s-done">Experience Completed</span></td></tr>
+              <tr><td>Family Gathering</td><td>28 December</td><td>Sneha Iyer</td><td><span class="status s-done">Experience Completed</span></td></tr>
+              <tr><td>Product Launch</td><td>12 December</td><td>Rohit Sharma</td><td><span class="status s-done">Experience Completed</span></td></tr>
+              <tr><td>Birthday Celebration</td><td>30 November</td><td>Ananya Bose</td><td><span class="status s-withdrawn">Booking Withdrawn</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Saved Professionals -->
+        <div class="panel dash-panel hide" id="panel-saved">
+          <div class="panel-head"><h3>Saved Professionals</h3></div>
+          <div class="grid grid-2" id="saved-crew"></div>
+        </div>
+
+        <!-- Event Invitations -->
+        <div class="panel dash-panel hide" id="panel-invitations">
+          <div class="panel-head"><h3>Event Invitations</h3><p class="fine mb0">Invitations you have sent to your crew</p></div>
+          <div id="my-invitations"></div>
+          <p class="note note-soft hide" id="no-invitations">
+            You have not sent a booking invitation yet. <a href="find-crew.html">Explore Our Crew</a> and choose your professionals.
+          </p>
+        </div>
+
+        <!-- Secure Payments -->
+        <div class="panel dash-panel hide" id="panel-payments">
+          <div class="panel-head"><h3>Secure Payments</h3></div>
+          <div class="rates">
+            <div class="rate-row"><span>Service Rates</span><b>Paid to your Crew Members</b></div>
+            <div class="rate-row"><span>Service Facilitation Fee</span><b>12% of the service rate</b></div>
+            <div class="rate-row"><span>Booking fee</span><b>None</b></div>
+            <div class="rate-row"><span>Hidden charges</span><b>None</b></div>
+          </div>
+          <p class="fine" style="margin-top:14px">Every amount is shown in full before you confirm. This website has no server, so no real payment is taken here.</p>
+          <div class="btn-row" style="margin-top:14px">
+            <a class="btn btn-line btn-small" href="checkout.html">Proceed to Secure Checkout</a>
+          </div>
+        </div>
+
+        <!-- Reviews & Experiences -->
+        <div class="panel dash-panel hide" id="panel-reviews">
+          <div class="panel-head"><h3>Reviews &amp; Experiences</h3><p class="fine mb0">Share how your celebration went</p></div>
+          <div class="note note-soft"><b>Anniversary Dinner &middot; Priya Nair</b><br><span class="fine">Experience Completed &middot; awaiting your review</span></div>
+          <div class="field" style="margin-top:12px">
+            <label for="review-text">Your Experience</label>
+            <textarea id="review-text" placeholder="Tell other Event Hosts how your crew looked after your guests."></textarea>
+          </div>
+          <button class="btn btn-line btn-small" type="button" id="review-btn">Submit Review</button>
+          <p class="note note-ok hide" id="review-saved" style="margin-top:14px">Thank you. Another Memorable Experience Completed.</p>
+        </div>
+
+        <!-- Personal Preferences -->
+        <div class="panel dash-panel hide" id="panel-preferences">
+          <div class="panel-head"><h3>Personal Preferences</h3></div>
+          <div class="form-row">
+            <div class="field">
+              <label for="pref-event">Usual Type of Celebration</label>
+              <select id="pref-event">
+                <option>Signature Wedding</option>
+                <option>Corporate Event</option>
+                <option>Private Celebration</option>
+                <option>Family Gathering</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pref-city">Usual City</label>
+              <input type="text" id="pref-city" value="Mumbai">
+            </div>
+          </div>
+          <div class="field">
+            <label for="pref-note">Anything Our Team Should Remember</label>
+            <textarea id="pref-note" placeholder="For example: family assistance needs, dietary arrangements, timings."></textarea>
+          </div>
+          <button class="btn btn-line btn-small" type="button" id="pref-btn">Save Preferences</button>
+          <p class="note note-ok hide" id="pref-saved" style="margin-top:14px">Your personal preferences have been saved.</p>
+        </div>
+
+        <!-- Guest Assistance -->
+        <div class="panel dash-panel hide" id="panel-assistance">
+          <div class="panel-head"><h3>Guest Assistance</h3></div>
+          <p>If anything about your booking is unclear, our team is happy to help.</p>
+          <div class="rates">
+            <div class="rate-row"><span>Booking questions</span><b>Connect With Our Team</b></div>
+            <div class="rate-row"><span>Special Family Assistance</span><b>Available on request</b></div>
+            <div class="rate-row"><span>Group Bookings</span><b>Coordinated for you</b></div>
+          </div>
+          <div class="btn-row" style="margin-top:14px">
+            <a class="btn btn-line btn-small" href="book.html">Connect With Our Team</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div><h4>VIVA CREW</h4><p class="small">Exceptional People. Unforgettable Events.</p></div>
+      <div>
+        <h4>For Event Hosts</h4>
+        <a href="find-crew.html">Explore Our Crew</a>
+        <a href="book.html">Send Booking Invitation</a>
+        <a href="host-dashboard.html">Event Host Dashboard</a>
+        <a href="checkout.html">Secure Checkout</a>
+      </div>
+      <div>
+        <h4>For Crew Members</h4>
+        <a href="join.html">Join VIVA CREW</a>
+        <a href="login.html">Welcome Back</a>
+        <a href="crew-dashboard.html">Crew Member Dashboard</a>
+        <a href="portal.html">Management Portal</a>
+      </div>
+    </div>
+    <div class="foot-bottom"><span>&copy; VIVA CREW</span><span>Guest Assistance is always available.</span></div>
+  </div>
+</footer>
+
+<script src="content.js"></script>
+<script src="app.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  function show(name) {
+    document.querySelectorAll(".dash-panel").forEach(function (p) {
+      p.classList.toggle("hide", p.id !== "panel-" + name);
+    });
+    document.querySelectorAll(".side-link").forEach(function (a) {
+      a.classList.toggle("active", a.getAttribute("data-panel") === name);
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  document.querySelectorAll(".side-link").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      show(a.getAttribute("data-panel"));
+    });
+  });
+
+  /* My Crew and Saved Professionals from the sample crew list. */
+  fillCrew("my-crew", VIVA.CREW.filter(function (p) { return p.verified; }), 4);
+  fillCrew("saved-crew", VIVA.CREW.slice(4, 8), 4);
+
+  /* Event Invitations: show the invitations sent from this browser. */
+  var all = getBookings();
+  var box = document.getElementById("my-invitations");
+  if (all.length === 0) {
+    document.getElementById("no-invitations").classList.remove("hide");
+  } else {
+    box.innerHTML = all.map(function (b) {
+      var shiftName = b.shift === "hourly" ? VIVA.TERMS.hourlyRate
+                    : (b.shift === "half" ? VIVA.TERMS.halfShiftRate : VIVA.TERMS.fullShiftRate);
+      return '<div class="card">' +
+        '<div class="panel-head" style="border:0;padding:0;margin-bottom:10px">' +
+          '<h4 class="mb0">' + b.eventType + ' &middot; ' + b.city + '</h4>' +
+          '<span class="status s-sent">' + b.status + '</span>' +
+        '</div>' +
+        '<div class="rates">' +
+          '<div class="rate-row"><span>Crew Member</span><b>' + b.crew + '</b></div>' +
+          '<div class="rate-row"><span>Date</span><b>' + (b.date || "To be confirmed") + '</b></div>' +
+          '<div class="rate-row"><span>Service Duration</span><b>' + shiftName + '</b></div>' +
+          '<div class="rate-row"><span>Service Rate</span><b>' + VIVA.rupees(b.rate) + '</b></div>' +
+        '</div>' +
+        '<div class="btn-row" style="margin-top:12px">' +
+          '<a class="btn btn-line btn-small" href="checkout.html">Proceed to Secure Checkout</a>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+    document.getElementById("stat-upcoming").textContent = all.length;
+  }
+
+  function sayHello(btnId, noteId) {
+    var btn = document.getElementById(btnId);
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      document.getElementById(noteId).classList.remove("hide");
+    });
+  }
+  sayHello("pref-btn", "pref-saved");
+  sayHello("review-btn", "review-saved");
+});
+</script>
+</body>
+</html>

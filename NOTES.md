@@ -1,7 +1,7 @@
 # Notes
 
-What this project is: the Day 1 landing page for "Breakthrough Author Live", in the folder `landing-page/`. Author: Dikshant Kapoor.
-Done: all 11 sections (`index.html`, `style.css`, `script.js`), phone-first, top bar with menu.
-Done: colours and look match the sample page - navy #1f2640, cream #f7f6f1, gold #c2aa57, serif headings, gold buttons, cards.
-Next: the student looks at the live page and says what to change.
-Later: the student's own project will live in `my-project/`; the landing page stays in `landing-page/` and stays live. Publish: commit and push.
+What this project is: VIVA CREW, a luxury event staffing and hospitality website, in the folder `my-project/`. All wording is premium brand language.
+Done: 10 pages - home, Explore Our Crew, crew profile, Join VIVA CREW (Rs 49), Welcome Back, booking invitation, Secure Checkout, Crew Member Dashboard, Event Host Dashboard, Management Portal. Phone-first, navy/cream/gold.
+Done: all wording lives in one file, `my-project/content.js` - change a word once there and it changes everywhere.
+Next: the student looks at the live page and says what to change next.
+Saved: the Day 1 landing page is finished and still live at https://aishift-test.github.io/it2-s009/landing-page/ - it was not touched. Publish: commit and push.

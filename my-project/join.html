@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Join VIVA CREW &mdash; Crew Membership</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="topbar">
+  <a class="logo" href="index.html">VIVA <em>CREW</em><small>Luxury Event Hospitality</small></a>
+  <button class="menu-btn" id="menu-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+  <div class="menu" id="menu">
+    <a href="index.html">Home</a>
+    <a href="find-crew.html">Explore Our Crew</a>
+    <a href="index.html#services">Services</a>
+    <a href="join.html" class="menu-join">Join VIVA CREW</a>
+    <a href="login.html">Welcome Back</a>
+  </div>
+</nav>
+
+<section class="section cream">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Crew Membership</span>
+      <h2>Become a Part of VIVA CREW</h2>
+      <hr class="rule">
+      <p>Your Journey Towards Exceptional Event Opportunities Starts Here.</p>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="panel">
+        <div class="panel-head"><h3>Your Professional Profile</h3></div>
+
+        <form id="join-form">
+          <div class="form-row">
+            <div class="field">
+              <label for="full-name">Full Name</label>
+              <input type="text" id="full-name" required placeholder="Your name as it should appear">
+            </div>
+            <div class="field">
+              <label for="phone">Mobile Number</label>
+              <input type="tel" id="phone" required placeholder="For booking invitations">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" required placeholder="For your account">
+            </div>
+            <div class="field">
+              <label for="city-input">City</label>
+              <input type="text" id="city-input" required placeholder="Where you would like to work">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="category-input">Service Category</label>
+            <select id="category-input" required>
+              <option value="">Choose your main service category</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="experience">Experience</label>
+            <select id="experience">
+              <option>Less than 1 year</option>
+              <option>1 to 3 years</option>
+              <option>3 to 5 years</option>
+              <option>More than 5 years</option>
+            </select>
+          </div>
+
+          <h4 style="margin-top:24px">Your Service Rates</h4>
+          <p class="fine">Set your own rates. They are shown openly on your profile, so Event Hosts know exactly what to expect.</p>
+          <div class="form-row">
+            <div class="field">
+              <label for="hourly">Hourly Service Rate (&#8377;)</label>
+              <input type="number" id="hourly" min="0" placeholder="450">
+            </div>
+            <div class="field">
+              <label for="half">Half-Shift Service Rate (&#8377;)</label>
+              <input type="number" id="half" min="0" placeholder="1600">
+            </div>
+          </div>
+          <div class="field">
+            <label for="full">Full-Shift Service Rate (&#8377;)</label>
+            <input type="number" id="full" min="0" placeholder="2900">
+          </div>
+
+          <div class="field">
+            <label for="about">A Short Introduction</label>
+            <textarea id="about" placeholder="Tell Event Hosts about your experience and the kind of events you enjoy most."></textarea>
+          </div>
+
+          <div class="note note-soft">
+            <b>Membership Enrollment</b><br>
+            <span class="fine">One-Time Membership Enrollment: &#8377;49. This is a one-time enrollment payment. It is not a booking fee and it does not guarantee event work. A separate Service Facilitation Fee applies only when a booking is confirmed, and is shown to you in full before you accept.</span>
+          </div>
+
+          <button class="btn btn-wide" type="submit">Join VIVA CREW &ndash; &#8377;49</button>
+        </form>
+
+        <div class="note note-ok hide" id="join-done" style="margin-top:18px">
+          <b>Welcome to VIVA CREW.</b><br>
+          <span class="fine">Your profile has been created on this device. Next, complete your Identity Verification from your Crew Member Dashboard.</span>
+          <div class="btn-row" style="margin-top:12px">
+            <a class="btn btn-line btn-small" href="crew-dashboard.html">Open Crew Member Dashboard</a>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel">
+          <div class="panel-head"><h3>What Membership Gives You</h3></div>
+          <ul class="ticks">
+            <li>Create your professional profile</li>
+            <li>Showcase your skills and experience</li>
+            <li>Set your preferred service rates</li>
+            <li>Connect with exciting event opportunities</li>
+            <li>Receive booking invitations from Event Hosts</li>
+            <li>Track your income and completed experiences</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3>Identity Verification</h3></div>
+          <p class="mb0">Your Trust Matters to Us. Every Crew Member Goes Through Our Identity Verification Process.</p>
+          <p class="fine" style="margin-top:12px">Verification statuses you will see: Verification Required, Verification Submitted, Under Review, Identity Verified, Additional Information Required.</p>
+        </div>
+
+        <div class="panel card-quiet">
+          <div class="panel-head"><h3>Fees, Explained Plainly</h3></div>
+          <div class="rates">
+            <div class="rate-row"><span>Membership Enrollment (one time)</span><b>&#8377;49</b></div>
+            <div class="rate-row"><span>Service Facilitation Fee</span><b>On confirmed bookings</b></div>
+            <div class="rate-row"><span>Booking fee to join</span><b>None</b></div>
+          </div>
+          <p class="fine" style="margin-top:12px">We never hide a charge behind elegant wording. Every amount is shown before you confirm.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div><h4>VIVA CREW</h4><p class="small">Exceptional People. Unforgettable Events.</p></div>
+      <div>
+        <h4>For Event Hosts</h4>
+        <a href="find-crew.html">Explore Our Crew</a>
+        <a href="book.html">Send Booking Invitation</a>
+        <a href="host-dashboard.html">Event Host Dashboard</a>
+        <a href="checkout.html">Secure Checkout</a>
+      </div>
+      <div>
+        <h4>For Crew Members</h4>
+        <a href="join.html">Join VIVA CREW</a>
+        <a href="login.html">Welcome Back</a>
+        <a href="crew-dashboard.html">Crew Member Dashboard</a>
+        <a href="portal.html">Management Portal</a>
+      </div>
+    </div>
+    <div class="foot-bottom"><span>&copy; VIVA CREW</span><span>One-Time Membership Enrollment: &#8377;49.</span></div>
+  </div>
+</footer>
+
+<script src="content.js"></script>
+<script src="app.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var catEl = document.getElementById("category-input");
+  VIVA.SERVICES.forEach(function (s) {
+    catEl.insertAdjacentHTML("beforeend", '<option>' + s.name + '</option>');
+  });
+
+  document.getElementById("join-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("join-done").classList.remove("hide");
+    document.getElementById("join-done").scrollIntoView({ behavior: "smooth" });
+  });
+});
+</script>
+</body>
+</html>

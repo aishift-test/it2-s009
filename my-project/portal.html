@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Management Portal &mdash; VIVA CREW</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="topbar">
+  <a class="logo" href="index.html">VIVA <em>CREW</em><small>Luxury Event Hospitality</small></a>
+  <button class="menu-btn" id="menu-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+  <div class="menu" id="menu">
+    <a href="index.html">Home</a>
+    <a href="find-crew.html">Explore Our Crew</a>
+    <a href="index.html#services">Services</a>
+    <a href="join.html" class="menu-join">Join VIVA CREW</a>
+    <a href="login.html">Welcome Back</a>
+  </div>
+</nav>
+
+<section class="section-tight cream" style="padding-top:30px">
+  <div class="wrap">
+    <span class="eyebrow">Management Portal</span>
+    <h1 style="font-size:29px">Crew Management</h1>
+    <p class="mb0">Oversee Crew Members, identity verification, bookings and revenue. All figures shown here must stay accurate.</p>
+  </div>
+</section>
+
+<section class="section cream" style="padding-top:0">
+  <div class="wrap">
+    <div class="dash">
+
+      <aside class="dash-side">
+        <h3>Menu</h3>
+        <a class="side-link active" href="#" data-panel="overview">Overview</a>
+        <a class="side-link" href="#" data-panel="crew">Crew Management</a>
+        <a class="side-link" href="#" data-panel="verification">Identity Verification</a>
+        <a class="side-link" href="#" data-panel="bookings">Booking Oversight</a>
+        <a class="side-link" href="#" data-panel="revenue">Revenue</a>
+        <a class="side-link" href="#" data-panel="assistance">Guest Assistance</a>
+      </aside>
+
+      <div>
+
+        <!-- Overview -->
+        <div class="panel dash-panel" id="panel-overview">
+          <div class="panel-head"><h3>Overview</h3><p class="fine mb0">Today</p></div>
+          <div class="stats">
+            <div class="stat"><span class="stat-num">1,248</span><span class="stat-label">Crew Members</span></div>
+            <div class="stat"><span class="stat-num">36</span><span class="stat-label">Awaiting Verification</span></div>
+            <div class="stat"><span class="stat-num">412</span><span class="stat-label">Open Invitations</span></div>
+            <div class="stat"><span class="stat-num">&#8377;7,20,760</span><span class="stat-label">Revenue This Month</span></div>
+          </div>
+          <p class="note note-soft" style="margin-top:18px">Premium wording never hides a real charge. Every figure below is the actual amount recorded for that category.</p>
+        </div>
+
+        <!-- Crew Management -->
+        <div class="panel dash-panel hide" id="panel-crew">
+          <div class="panel-head"><h3>Crew Management</h3><p class="fine mb0">Showing sample records</p></div>
+          <table class="table">
+            <thead><tr><th>Crew Member</th><th>Service Category</th><th>City</th><th>Verification</th></tr></thead>
+            <tbody id="crew-rows"></tbody>
+          </table>
+        </div>
+
+        <!-- Identity Verification -->
+        <div class="panel dash-panel hide" id="panel-verification">
+          <div class="panel-head"><h3>Identity Verification</h3></div>
+          <p>Every Crew Member Goes Through Our Identity Verification Process. A profile must never be shown as verified until verification is genuinely complete.</p>
+          <div class="rates">
+            <div class="rate-row"><span>Verification Required</span><b>18 profiles</b></div>
+            <div class="rate-row"><span>Verification Submitted</span><b>9 profiles</b></div>
+            <div class="rate-row"><span>Under Review</span><b>27 profiles</b></div>
+            <div class="rate-row"><span>Identity Verified</span><b>1,189 profiles</b></div>
+            <div class="rate-row"><span>Additional Information Required</span><b>5 profiles</b></div>
+          </div>
+          <p class="fine" style="margin-top:14px">Identity verification confirms a person's identity. It does not by itself guarantee professional qualifications or background clearance, and we do not describe it as doing so.</p>
+        </div>
+
+        <!-- Booking Oversight -->
+        <div class="panel dash-panel hide" id="panel-bookings">
+          <div class="panel-head"><h3>Booking Oversight</h3></div>
+          <table class="table">
+            <thead><tr><th>Celebration</th><th>Event Host</th><th>Crew Member</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Signature Wedding</td><td>R. Kapoor</td><td>Arjun Mehta</td><td><span class="status s-confirmed">Confirmed</span></td></tr>
+              <tr><td>Corporate Reception</td><td>M. Sharma</td><td>Rohit Sharma</td><td><span class="status s-accepted">Accepted</span></td></tr>
+              <tr><td>Private Celebration</td><td>A. Rao</td><td>Kavya Reddy</td><td><span class="status s-await">Awaiting Response</span></td></tr>
+              <tr><td>Family Gathering</td><td>S. Menon</td><td>Sneha Iyer</td><td><span class="status s-sent">Invitation Sent</span></td></tr>
+              <tr><td>Anniversary Dinner</td><td>P. Jain</td><td>Priya Nair</td><td><span class="status s-done">Experience Completed</span></td></tr>
+              <tr><td>Birthday Celebration</td><td>N. Verma</td><td>Ananya Bose</td><td><span class="status s-withdrawn">Booking Withdrawn</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Revenue -->
+        <div class="panel dash-panel hide" id="panel-revenue">
+          <div class="panel-head"><h3>Revenue</h3><p class="fine mb0">Recorded amounts, by category</p></div>
+          <table class="table">
+            <thead><tr><th>Category</th><th>What it covers</th><th>Amount</th></tr></thead>
+            <tbody id="revenue-rows"></tbody>
+          </table>
+          <p class="note note-soft" style="margin-top:16px"><b>Total recorded revenue: <span id="revenue-total"></span></b><br>
+            <span class="fine">These are the actual amounts recorded. Elegant category names describe the same real charges, and no charge is hidden behind the wording.</span></p>
+        </div>
+
+        <!-- Guest Assistance -->
+        <div class="panel dash-panel hide" id="panel-assistance">
+          <div class="panel-head"><h3>Guest Assistance</h3></div>
+          <table class="table">
+            <thead><tr><th>From</th><th>Subject</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Event Host</td><td>Timings for the wedding crew</td><td><span class="status s-await">Awaiting Response</span></td></tr>
+              <tr><td>Crew Member</td><td>Identity verification documents</td><td><span class="status s-accepted">Accepted</span></td></tr>
+              <tr><td>Event Host</td><td>Family assistance for elders</td><td><span class="status s-confirmed">Confirmed</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div><h4>VIVA CREW</h4><p class="small">Exceptional People. Unforgettable Events.</p></div>
+      <div>
+        <h4>For Event Hosts</h4>
+        <a href="find-crew.html">Explore Our Crew</a>
+        <a href="book.html">Send Booking Invitation</a>
+        <a href="host-dashboard.html">Event Host Dashboard</a>
+        <a href="checkout.html">Secure Checkout</a>
+      </div>
+      <div>
+        <h4>For Crew Members</h4>
+        <a href="join.html">Join VIVA CREW</a>
+        <a href="login.html">Welcome Back</a>
+        <a href="crew-dashboard.html">Crew Member Dashboard</a>
+        <a href="portal.html">Management Portal</a>
+      </div>
+    </div>
+    <div class="foot-bottom"><span>&copy; VIVA CREW</span><span>All figures are recorded amounts.</span></div>
+  </div>
+</footer>
+
+<script src="content.js"></script>
+<script src="app.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  function show(name) {
+    document.querySelectorAll(".dash-panel").forEach(function (p) {
+      p.classList.toggle("hide", p.id !== "panel-" + name);
+    });
+    document.querySelectorAll(".side-link").forEach(function (a) {
+      a.classList.toggle("active", a.getAttribute("data-panel") === name);
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  document.querySelectorAll(".side-link").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      show(a.getAttribute("data-panel"));
+    });
+  });
+
+  /* Crew records: only true verification statuses are shown. */
+  document.getElementById("crew-rows").innerHTML = VIVA.CREW.map(function (p) {
+    var badge = p.verified
+      ? '<span class="badge badge-verified">' + VIVA.VERIFY_STATUS.verified + '</span>'
+      : '<span class="badge badge-review">' + VIVA.VERIFY_STATUS.review + '</span>';
+    return '<tr><td>' + p.name + '</td><td>' + p.tags[0] + '</td><td>' + p.city + '</td><td>' + badge + '</td></tr>';
+  }).join("");
+
+  /* Revenue records. */
+  var total = 0;
+  document.getElementById("revenue-rows").innerHTML = VIVA.REVENUE.map(function (r) {
+    total += r.amount;
+    return '<tr><td>' + r.name + '</td><td class="muted">' + r.note + '</td><td class="num">' + VIVA.rupees(r.amount) + '</td></tr>';
+  }).join("");
+  document.getElementById("revenue-total").textContent = VIVA.rupees(total);
+});
+</script>
+</body>
+</html>

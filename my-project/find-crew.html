@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore Our Crew &mdash; VIVA CREW</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="topbar">
+  <a class="logo" href="index.html">VIVA <em>CREW</em><small>Luxury Event Hospitality</small></a>
+  <button class="menu-btn" id="menu-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+  <div class="menu" id="menu">
+    <a href="index.html">Home</a>
+    <a href="find-crew.html">Explore Our Crew</a>
+    <a href="index.html#services">Services</a>
+    <a href="join.html" class="menu-join">Join VIVA CREW</a>
+    <a href="login.html">Welcome Back</a>
+  </div>
+</nav>
+
+<header class="hero" style="padding:48px 20px 44px">
+  <div class="wrap">
+    <span class="eyebrow" data-term="availableProfessionals">Available Professionals</span>
+    <h1 style="font-size:34px">Discover Your Perfect Crew</h1>
+    <p class="lead">Browse our available professionals, compare their experience and service rates, and invite the people who suit your celebration.</p>
+  </div>
+</header>
+
+<section class="section cream">
+  <div class="wrap">
+
+    <div class="panel">
+      <div class="panel-head">
+        <h3>Refine Your Search</h3>
+        <p class="fine mb0" id="count-line"></p>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="search">Search by name or skill</label>
+          <input type="text" id="search" placeholder="For example: banquet, hostess, childcare">
+        </div>
+        <div class="field">
+          <label for="city">City</label>
+          <select id="city"><option value="">All cities</option></select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="category">Service Category</label>
+        <select id="category"><option value="">All service categories</option></select>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-line btn-small" id="clear-btn" type="button">Clear Filters</button>
+      </div>
+    </div>
+
+    <div class="grid grid-3" id="crew-list"></div>
+    <p class="note note-soft hide" id="empty-state" style="margin-top:20px">No professionals match this search yet. Try another city or service category, or connect with our team and we will find the right crew for you.</p>
+
+    <div class="card card-quiet" style="margin-top:26px">
+      <h3>Transparent Service Rates</h3>
+      <p class="mb0">Choose exceptional professionals according to your event requirements and preferred budget. A separate Service Facilitation Fee applies to confirmed bookings and is always shown before you confirm.</p>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:22px">
+      <div class="card">
+        <h3>Special Family Assistance</h3>
+        <p>Looking for childcare or elder support for your celebration? Tell us what your family needs and we will suggest the right people.</p>
+        <a class="btn btn-line btn-small" href="book.html">Connect With Our Team</a>
+      </div>
+      <div class="card">
+        <h3>Group Bookings</h3>
+        <p>One Celebration. One Perfectly Coordinated Team. Arrange a complete crew for larger functions with a single point of contact.</p>
+        <a class="btn btn-line btn-small" href="book.html">Book Your Crew</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div>
+        <h4>VIVA CREW</h4>
+        <p class="small">Exceptional People. Unforgettable Events.</p>
+      </div>
+      <div>
+        <h4>For Event Hosts</h4>
+        <a href="find-crew.html">Explore Our Crew</a>
+        <a href="book.html">Send Booking Invitation</a>
+        <a href="host-dashboard.html">Event Host Dashboard</a>
+        <a href="checkout.html">Secure Checkout</a>
+      </div>
+      <div>
+        <h4>For Crew Members</h4>
+        <a href="join.html">Join VIVA CREW</a>
+        <a href="login.html">Welcome Back</a>
+        <a href="crew-dashboard.html">Crew Member Dashboard</a>
+        <a href="portal.html">Management Portal</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; VIVA CREW</span>
+      <span>Every Crew Member Goes Through Our Identity Verification Process.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="content.js"></script>
+<script src="app.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var searchEl = document.getElementById("search");
+  var cityEl = document.getElementById("city");
+  var catEl = document.getElementById("category");
+  var listEl = document.getElementById("crew-list");
+  var countEl = document.getElementById("count-line");
+  var emptyEl = document.getElementById("empty-state");
+
+  /* Fill the city and category dropdowns from the sample crew. */
+  var cities = [], cats = [];
+  VIVA.CREW.forEach(function (p) {
+    if (cities.indexOf(p.city) === -1) cities.push(p.city);
+    p.tags.forEach(function (t) { if (cats.indexOf(t) === -1) cats.push(t); });
+  });
+  cities.sort().forEach(function (c) {
+    cityEl.insertAdjacentHTML("beforeend", '<option value="' + c + '">' + c + '</option>');
+  });
+  cats.sort().forEach(function (c) {
+    catEl.insertAdjacentHTML("beforeend", '<option value="' + c + '">' + c + '</option>');
+  });
+
+  function draw() {
+    var q = searchEl.value.trim().toLowerCase();
+    var city = cityEl.value;
+    var cat = catEl.value;
+
+    var found = VIVA.CREW.filter(function (p) {
+      var haystack = (p.name + " " + p.role + " " + p.tags.join(" ")).toLowerCase();
+      if (q && haystack.indexOf(q) === -1) return false;
+      if (city && p.city !== city) return false;
+      if (cat && p.tags.indexOf(cat) === -1) return false;
+      return true;
+    });
+
+    listEl.innerHTML = found.map(function (p) { return crewCard(p); }).join("");
+    countEl.textContent = found.length + " of " + VIVA.CREW.length + " professionals shown";
+    emptyEl.classList.toggle("hide", found.length > 0);
+  }
+
+  searchEl.addEventListener("input", draw);
+  cityEl.addEventListener("change", draw);
+  catEl.addEventListener("change", draw);
+  document.getElementById("clear-btn").addEventListener("click", function () {
+    searchEl.value = ""; cityEl.value = ""; catEl.value = ""; draw();
+  });
+
+  draw();
+});
+</script>
+</body>
+</html>

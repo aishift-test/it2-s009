@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secure Checkout &mdash; VIVA CREW</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="topbar">
+  <a class="logo" href="index.html">VIVA <em>CREW</em><small>Luxury Event Hospitality</small></a>
+  <button class="menu-btn" id="menu-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+  <div class="menu" id="menu">
+    <a href="index.html">Home</a>
+    <a href="find-crew.html">Explore Our Crew</a>
+    <a href="index.html#services">Services</a>
+    <a href="join.html" class="menu-join">Join VIVA CREW</a>
+    <a href="login.html">Welcome Back</a>
+  </div>
+</nav>
+
+<header class="hero" style="padding:46px 20px 42px">
+  <div class="wrap">
+    <span class="eyebrow">Checkout</span>
+    <h1 style="font-size:32px">Secure Checkout</h1>
+    <p class="lead">Every amount is shown in full before you confirm. Nothing is added afterwards.</p>
+  </div>
+</header>
+
+<section class="section cream">
+  <div class="wrap">
+    <div class="grid grid-2">
+
+      <div class="panel">
+        <div class="panel-head"><h3>Your Booking</h3></div>
+        <div id="booking-summary"></div>
+        <p class="note note-soft hide" id="no-booking">
+          You have not sent a booking invitation yet. <a href="find-crew.html">Explore Our Crew</a> to choose your professionals.
+        </p>
+      </div>
+
+      <div>
+        <div class="panel">
+          <div class="panel-head"><h3>Checkout Summary</h3></div>
+          <div class="rates">
+            <div class="rate-row"><span>Service Rates</span><b id="line-rate">&#8377;0</b></div>
+            <div class="rate-row"><span>Service Facilitation Fee (12%)</span><b id="line-fee">&#8377;0</b></div>
+            <div class="rate-row"><span><b>Total Payable</b></span><b id="line-total">&#8377;0</b></div>
+          </div>
+          <p class="fine" style="margin-top:14px">The Service Facilitation Fee covers the arranging, coordination and support of your crew booking. It is the only charge VIVA CREW adds. Crew service rates go to the Crew Member.</p>
+
+          <div class="btn-row" style="margin-top:16px">
+            <button class="btn btn-wide" id="pay-btn" type="button">Proceed to Secure Checkout</button>
+          </div>
+          <p class="fine">This is a demonstration checkout. This website has no server and takes no real payment. No card details are collected.</p>
+        </div>
+
+        <div class="note note-ok hide" id="paid-note">
+          <b>Your Crew Is Confirmed!</b><br>
+          <span class="fine">Thank you. Your crew has been confirmed and your event is now on the calendar. You can follow it from your Event Host Dashboard.</span>
+          <div class="btn-row" style="margin-top:12px">
+            <a class="btn btn-line btn-small" href="host-dashboard.html">Open Event Host Dashboard</a>
+          </div>
+        </div>
+
+        <div class="panel card-quiet">
+          <div class="panel-head"><h3>Guest Assistance</h3></div>
+          <p class="mb0">If anything about your booking is unclear, our team is happy to help before you pay.</p>
+          <div class="btn-row" style="margin-top:12px">
+            <a class="btn btn-line btn-small" href="book.html">Connect With Our Team</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div><h4>VIVA CREW</h4><p class="small">Exceptional People. Unforgettable Events.</p></div>
+      <div>
+        <h4>For Event Hosts</h4>
+        <a href="find-crew.html">Explore Our Crew</a>
+        <a href="book.html">Send Booking Invitation</a>
+        <a href="host-dashboard.html">Event Host Dashboard</a>
+        <a href="checkout.html">Secure Checkout</a>
+      </div>
+      <div>
+        <h4>For Crew Members</h4>
+        <a href="join.html">Join VIVA CREW</a>
+        <a href="login.html">Welcome Back</a>
+        <a href="crew-dashboard.html">Crew Member Dashboard</a>
+        <a href="portal.html">Management Portal</a>
+      </div>
+    </div>
+    <div class="foot-bottom"><span>&copy; VIVA CREW</span><span>Service Facilitation Fee: 12% of the service rate.</span></div>
+  </div>
+</footer>
+
+<script src="content.js"></script>
+<script src="app.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var FEE_PERCENT = 12;
+  var all = getBookings();
+  var booking = all[0];
+
+  if (!booking) {
+    document.getElementById("no-booking").classList.remove("hide");
+    document.getElementById("pay-btn").disabled = true;
+    document.getElementById("pay-btn").style.opacity = ".5";
+    return;
+  }
+
+  var shiftName = booking.shift === "hourly" ? VIVA.TERMS.hourlyRate
+                : (booking.shift === "half" ? VIVA.TERMS.halfShiftRate : VIVA.TERMS.fullShiftRate);
+
+  document.getElementById("booking-summary").innerHTML =
+    '<div class="rates">' +
+      '<div class="rate-row"><span>Crew Member</span><b>' + booking.crew + '</b></div>' +
+      '<div class="rate-row"><span>Celebration</span><b>' + booking.eventType + '</b></div>' +
+      '<div class="rate-row"><span>Date</span><b>' + (booking.date || "To be confirmed") + '</b></div>' +
+      '<div class="rate-row"><span>City</span><b>' + booking.city + '</b></div>' +
+      '<div class="rate-row"><span>Guests</span><b>' + (booking.guests || "-") + '</b></div>' +
+      '<div class="rate-row"><span>Service Duration</span><b>' + shiftName + '</b></div>' +
+      '<div class="rate-row"><span>Status</span><span class="status s-sent">' + booking.status + '</span></div>' +
+    '</div>';
+
+  var rate = Number(booking.rate) || 0;
+  var fee = Math.round(rate * FEE_PERCENT / 100);
+
+  document.getElementById("line-rate").textContent = VIVA.rupees(rate);
+  document.getElementById("line-fee").textContent = VIVA.rupees(fee);
+  document.getElementById("line-total").textContent = VIVA.rupees(rate + fee);
+
+  document.getElementById("pay-btn").addEventListener("click", function () {
+    document.getElementById("paid-note").classList.remove("hide");
+    document.getElementById("paid-note").scrollIntoView({ behavior: "smooth" });
+  });
+});
+</script>
+</body>
+</html>

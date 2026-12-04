@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome Back &mdash; VIVA CREW</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="topbar">
+  <a class="logo" href="index.html">VIVA <em>CREW</em><small>Luxury Event Hospitality</small></a>
+  <button class="menu-btn" id="menu-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+  <div class="menu" id="menu">
+    <a href="index.html">Home</a>
+    <a href="find-crew.html">Explore Our Crew</a>
+    <a href="index.html#services">Services</a>
+    <a href="join.html" class="menu-join">Join VIVA CREW</a>
+    <a href="login.html">Welcome Back</a>
+  </div>
+</nav>
+
+<section class="section cream">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Members</span>
+      <h2>Welcome Back</h2>
+      <hr class="rule">
+      <p>Sign in to your Crew Member Dashboard or your Event Host Dashboard.</p>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="panel">
+        <div class="panel-head"><h3>Sign In</h3></div>
+        <form id="login-form">
+          <div class="field">
+            <label for="who">I am a</label>
+            <select id="who">
+              <option value="crew">Crew Member</option>
+              <option value="host">Event Host</option>
+              <option value="portal">Management Portal</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="login-email">Email Address</label>
+            <input type="email" id="login-email" required placeholder="The email you joined with">
+          </div>
+          <div class="field">
+            <label for="login-pass">Password</label>
+            <input type="password" id="login-pass" required placeholder="Your password">
+          </div>
+          <button class="btn btn-wide" type="submit">Welcome Back</button>
+          <p class="fine" style="margin-top:12px">This is a demonstration sign-in. It does not check a real password, because this website has no server. Nothing you type is sent anywhere.</p>
+        </form>
+      </div>
+
+      <div>
+        <div class="panel">
+          <div class="panel-head"><h3>New to VIVA CREW?</h3></div>
+          <p>Become a Part of VIVA CREW and start receiving event opportunities.</p>
+          <ul class="ticks">
+            <li>One-Time Membership Enrollment: &#8377;49</li>
+            <li>Set your own service rates</li>
+            <li>Receive booking invitations</li>
+          </ul>
+          <a class="btn btn-line" href="join.html">Join VIVA CREW</a>
+        </div>
+
+        <div class="panel card-quiet">
+          <div class="panel-head"><h3>Looking for crew?</h3></div>
+          <p class="mb0">You do not need an account to browse. Explore our crew, compare transparent service rates, and send a booking invitation when you are ready.</p>
+          <div class="btn-row" style="margin-top:14px">
+            <a class="btn btn-line btn-small" href="find-crew.html">Explore Our Crew</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div><h4>VIVA CREW</h4><p class="small">Exceptional People. Unforgettable Events.</p></div>
+      <div>
+        <h4>For Event Hosts</h4>
+        <a href="find-crew.html">Explore Our Crew</a>
+        <a href="book.html">Send Booking Invitation</a>
+        <a href="host-dashboard.html">Event Host Dashboard</a>
+        <a href="checkout.html">Secure Checkout</a>
+      </div>
+      <div>
+        <h4>For Crew Members</h4>
+        <a href="join.html">Join VIVA CREW</a>
+        <a href="login.html">Welcome Back</a>
+        <a href="crew-dashboard.html">Crew Member Dashboard</a>
+        <a href="portal.html">Management Portal</a>
+      </div>
+    </div>
+    <div class="foot-bottom"><span>&copy; VIVA CREW</span><span>Guest Assistance is always available.</span></div>
+  </div>
+</footer>
+
+<script src="content.js"></script>
+<script src="app.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  document.getElementById("login-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var who = document.getElementById("who").value;
+    if (who === "crew") { location.href = "crew-dashboard.html"; }
+    else if (who === "host") { location.href = "host-dashboard.html"; }
+    else { location.href = "portal.html"; }
+  });
+});
+</script>
+</body>
+</html>
