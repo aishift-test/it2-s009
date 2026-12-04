@@ -254,8 +254,9 @@ var VIVA = (function () {
       points: ["Traditional Kashmiri bridal attire", "Beautiful Kashmiri wedding settings", "Authentic regional cultural elements"] },
 
     { key: "goa", name: "Goa", line: "Goan Celebrations",
-      photo: "", alt: "",
-      points: ["Goan wedding celebrations", "Beach and church wedding settings", "Traditional Goan wedding customs"] }
+      photo: "goa",
+      alt: "Our Lady of the Immaculate Conception Church in Panaji, Goa: a bright whitewashed Portuguese-colonial church facade with a bell tower against a deep blue sky, palm trees on both sides, and the wide white zigzag staircase with red flower pots in front",
+      points: ["Portuguese-colonial church wedding settings", "Goan Catholic wedding traditions", "Beach and church wedding venues", "Traditional Goan wedding customs"] },
   ];
 
   /* ---------- 7. Sample crew members (demo data for the website) ---------- */
