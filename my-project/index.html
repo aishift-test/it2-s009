@@ -78,49 +78,17 @@
   </div>
 </section>
 
-<!-- ===== Regional celebrations ===== -->
-<section class="section cream-2">
+<!-- ===== Weddings across India ===== -->
+<section class="section cream-2" id="across-india">
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">Across India</span>
-      <h2>Celebrations in Every Indian Tradition.</h2>
+      <h2>Weddings Across India.</h2>
       <hr class="rule">
-      <p>Punjabi baraats, Rajasthani palaces, grand banquet halls and seaside destinations. We match your crew to the culture and the setting of your celebration.</p>
+      <p>India does not have one wedding. It has many, each with its own clothes, its own rituals, its own music and its own way of welcoming guests. We match your crew to the tradition and the setting of your celebration.</p>
     </div>
-    <div class="grid grid-2">
-      <figure class="photo-card">
-        <picture>
-          <source srcset="images/punjab.webp" type="image/webp">
-          <img src="images/punjab.jpg" width="800" height="600" loading="lazy" decoding="async"
-               alt="A Punjabi wedding family portrait: the groom in a red turban wearing a traditional garland of notes, with his family in pink and red beside a bright phulkari backdrop">
-        </picture>
-        <figcaption><strong>Punjab</strong><span>Grand baraat celebrations and phulkari-inspired decor.</span></figcaption>
-      </figure>
-      <figure class="photo-card">
-        <picture>
-          <source srcset="images/rajasthan.webp" type="image/webp">
-          <img src="images/rajasthan.jpg" width="800" height="600" loading="lazy" decoding="async"
-               alt="The carved sandstone courtyard of a heritage Rajasthani palace">
-        </picture>
-        <figcaption><strong>Rajasthan</strong><span>Udaipur and Jaipur palace weddings, heritage courtyards and grand royal mandaps.</span></figcaption>
-      </figure>
-      <figure class="photo-card">
-        <picture>
-          <source srcset="images/delhi.webp" type="image/webp">
-          <img src="images/delhi.jpg" width="800" height="600" loading="lazy" decoding="async"
-               alt="The carved stone gateway of an Indian palace dressed for a wedding, with a floral arch, a red carpet and topiary gardens">
-        </picture>
-        <figcaption><strong>Delhi &amp; North India</strong><span>Luxury farmhouse weddings and grand banquet celebrations.</span></figcaption>
-      </figure>
-      <figure class="photo-card">
-        <picture>
-          <source srcset="images/destinations.webp" type="image/webp">
-          <img src="images/destinations.jpg" width="800" height="600" loading="lazy" decoding="async"
-               alt="A sandstone palace courtyard laid with dining tables and floral decor, seen through a carved archway">
-        </picture>
-        <figcaption><strong>Other Destinations</strong><span>Goan seaside weddings, Kerala celebrations, Hyderabad and Mumbai receptions.</span></figcaption>
-      </figure>
-    </div>
+    <div class="grid grid-3" id="region-cards"></div>
+    <p class="fine center" style="margin-top:22px">Our crews work across every region shown here. If your tradition is not listed, tell us about it and we will match your crew to it.</p>
   </div>
 </section>
 
@@ -357,6 +325,27 @@ document.addEventListener("DOMContentLoaded", function () {
   fillCrew("featured-crew", VIVA.CREW.filter(function (p) { return p.verified; }), 3);
 
   /* The three service rates, taken from the words file. */
+  /* One card per region, built from the words file. */
+  var regionSlot = document.getElementById("region-cards");
+  if (regionSlot) {
+    regionSlot.innerHTML = VIVA.REGIONS.map(function (r) {
+      var picture = r.photo
+        ? '<picture>' +
+            '<source srcset="images/' + r.photo + '.webp" type="image/webp">' +
+            '<img src="images/' + r.photo + '.jpg" width="800" height="600" loading="lazy" decoding="async" alt="' + r.alt + '">' +
+          '</picture>'
+        : '<div class="region-blank"><span>' + r.name + '</span></div>';
+      return '<figure class="region-card">' +
+        picture +
+        '<figcaption class="region-body">' +
+          '<strong>' + r.name + '</strong>' +
+          '<span class="region-line">' + r.line + '</span>' +
+          '<ul>' + r.points.map(function (p) { return '<li>' + p + '</li>'; }).join("") + '</ul>' +
+        '</figcaption>' +
+      '</figure>';
+    }).join("");
+  }
+
   var rateSlot = document.getElementById("rate-cards");
   if (rateSlot) {
     var rateList = [

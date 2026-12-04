@@ -193,6 +193,60 @@ var VIVA = (function () {
     { name: "Celebrations & Private Parties", line: "Celebrations", text: "Friendly crew for birthdays, anniversaries, engagements and intimate gatherings." }
   ];
 
+  /* ---------- 6b. Weddings across India ----------
+     One entry per region. "photo" is the picture in the images folder,
+     and "alt" describes that picture for people who cannot see it.
+     Leave "photo" as "" to show the region without a picture. */
+  var REGIONS = [
+    { key: "punjab", name: "Punjab", line: "Anand Karaj & Baraat",
+      photo: "punjab", alt: "A Punjabi wedding family portrait: the groom in a red turban wearing a traditional garland of notes, with his family in pink and red beside a bright phulkari backdrop",
+      points: ["Traditional Anand Karaj ceremonies", "Grand Punjabi baraat celebrations", "Phulkari-inspired wedding decorations", "Traditional Punjabi wedding attire", "Beautiful Punjabi wedding receptions"] },
+
+    { key: "rajasthan", name: "Rajasthan", line: "Royal Palace Weddings",
+      photo: "rajasthan", alt: "The carved sandstone courtyard of a heritage Rajasthani palace",
+      points: ["Udaipur palace weddings", "Jaipur royal wedding celebrations", "Traditional Rajasthani bride and groom attire", "Heritage palace mandaps", "Traditional Rajasthani decorations and ceremonies"] },
+
+    { key: "gujarat", name: "Gujarat", line: "Garba & Sangeet",
+      photo: "", alt: "",
+      points: ["Traditional Gujarati wedding ceremonies", "Beautiful Garba and Sangeet celebrations", "Colourful Gujarati wedding attire", "Traditional mandap decorations", "Authentic Gujarati wedding rituals"] },
+
+    { key: "maharashtra", name: "Maharashtra", line: "Antarpat Ceremony",
+      photo: "", alt: "",
+      points: ["Traditional Maharashtrian bride and groom attire", "The Antarpat wedding ceremony", "Traditional Maharashtrian decorations", "Beautiful Marathi wedding celebrations"] },
+
+    { key: "tamil-nadu", name: "Tamil Nadu", line: "Kanchipuram Silk",
+      photo: "", alt: "",
+      points: ["Traditional Tamil wedding ceremonies", "Kanchipuram silk sarees", "Traditional temple-inspired wedding decorations"] },
+
+    { key: "kerala", name: "Kerala", line: "Kasavu Traditions",
+      photo: "", alt: "",
+      points: ["Traditional Kerala Kasavu attire", "Beautiful Kerala wedding settings", "Authentic Kerala wedding traditions"] },
+
+    { key: "andhra-telangana", name: "Andhra Pradesh & Telangana", line: "Telugu Ceremonies",
+      photo: "", alt: "",
+      points: ["Traditional Telugu wedding ceremonies", "Beautiful regional bridal attire", "Traditional wedding mandap decorations"] },
+
+    { key: "karnataka", name: "Karnataka", line: "Mysore Aesthetics",
+      photo: "", alt: "",
+      points: ["Traditional Kannada wedding ceremonies", "Authentic Mysore-inspired wedding aesthetics"] },
+
+    { key: "west-bengal", name: "West Bengal", line: "Topor & Mukut",
+      photo: "", alt: "",
+      points: ["Traditional red and white bridal sarees", "Authentic Bengali wedding rituals", "Traditional topor and mukut", "Beautiful Bengali wedding decorations"] },
+
+    { key: "uttar-pradesh-bihar", name: "Uttar Pradesh & Bihar", line: "North Indian Traditions",
+      photo: "", alt: "",
+      points: ["Traditional Hindu wedding ceremonies", "Regional bridal clothing", "Beautiful mandap decorations", "Traditional wedding rituals"] },
+
+    { key: "kashmir", name: "Kashmir", line: "Kashmiri Traditions",
+      photo: "", alt: "",
+      points: ["Traditional Kashmiri bridal attire", "Beautiful Kashmiri wedding settings", "Authentic regional cultural elements"] },
+
+    { key: "goa", name: "Goa", line: "Goan Celebrations",
+      photo: "", alt: "",
+      points: ["Goan wedding celebrations", "Beach and church wedding settings", "Traditional Goan wedding customs"] }
+  ];
+
   /* ---------- 7. Sample crew members (demo data for the website) ---------- */
   var CREW = [
     { id: "arjun",  name: "Arjun Mehta",     role: "Banquet Service Professional", city: "Mumbai",    exp: "6 years",  verified: true,  rating: "4.9", events: 128, hourly: RATES.hourly, half: RATES.half, full: RATES.full, tags: ["Weddings", "Corporate"] },
@@ -261,6 +315,7 @@ var VIVA = (function () {
     BOOKING_STATUS: BOOKING_STATUS,
     VERIFY_STATUS: VERIFY_STATUS,
     SERVICES: SERVICES,
+    REGIONS: REGIONS,
     CREW: CREW,
     REVENUE: REVENUE,
     rupees: rupees,
