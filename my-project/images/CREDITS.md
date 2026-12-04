@@ -14,20 +14,27 @@ goes online, so this photo is visible to anyone who opens the website.
 
 ## 2. Photographs from Wikimedia Commons
 
-These are the wedding photos for each region of India. Each one is used under
-the **Creative Commons Attribution-ShareAlike 4.0** licence (CC BY-SA 4.0).
+These are the wedding photos for each region of India. Each one is used under a
+**Creative Commons Attribution-ShareAlike** licence (CC BY-SA). Most are 4.0;
+the Tamil Nadu photo is 3.0.
 
-That licence has one condition: **you must show the photographer's name.**
+Those licences have one condition: **you must show the photographer's name.**
 That is why `credits.html` exists. Do not delete it while these photos are
 on the website.
 
 | File | Photograph | Photographer | Licence |
 |---|---|---|---|
+| tamil-nadu | [Wedding Moment, Tamil culture](https://commons.wikimedia.org/wiki/File:Wedding-Moment-Tamil-culture-TamilNadu-India.jpg) | Tshrinivasan | CC BY-SA 3.0 |
+| kerala | [Hindu traditional marriage at Kannur](https://commons.wikimedia.org/wiki/File:Hindu_traditional_marriage_at_Kannur,_Kerala.jpg) | Gnoeee | CC BY-SA 4.0 |
 | gujarat | [Garba in Sanji Ceremony](https://commons.wikimedia.org/wiki/File:Indian_(Gujarati)_Couple_Dancing_Gujarati_Folk_Dance_%22Garba%22_in_Sanji_Ceremony.jpg) | Chiragslad | CC BY-SA 4.0 |
 | maharashtra | [Marathi Poshakh](https://commons.wikimedia.org/wiki/File:Marathi_Poshakh.jpg) | Adigogate18 | CC BY-SA 4.0 |
 | andhra-telangana | [Indian Telugu Hindu wedding](https://commons.wikimedia.org/wiki/File:Indian_Telugu_Hindu_wedding.jpg) | Doctorpori | CC BY-SA 4.0 |
 | karnataka | [Kodagu Gowda Dress](https://commons.wikimedia.org/wiki/File:Kodagu_Gowda_Dress.jpg) | Pavan | CC BY-SA 4.0 |
 | west-bengal | [Portrait of a Bengali Bride 21](https://commons.wikimedia.org/wiki/File:Portrait_of_a_Bengali_Bride_21.jpg) | Goutam1962 | CC BY-SA 4.0 |
+
+Note on Kerala: freely licensed photos of a Kerala bride in the cream Kasavu
+saree could not be found. This photo is a genuine Kerala Hindu wedding, and
+the Kasavu cloth appears as the groom's mundu.
 
 ## 3. Photographs from Pexels
 

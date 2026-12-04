@@ -220,12 +220,14 @@ var VIVA = (function () {
       points: ["Traditional Maharashtrian bride and groom attire", "The Antarpat wedding ceremony", "Traditional Maharashtrian decorations", "Beautiful Marathi wedding celebrations"] },
 
     { key: "tamil-nadu", name: "Tamil Nadu", line: "Kanchipuram Silk",
-      photo: "", alt: "",
-      points: ["Traditional Tamil wedding ceremonies", "Kanchipuram silk sarees", "Traditional temple-inspired wedding decorations"] },
+      photo: "tamil-nadu",
+      alt: "A Tamil wedding couple seated side by side, both smiling: the bride in a deep red Kanchipuram silk saree with a gold border and heavy temple gold jewellery, the groom in white, both wearing thick garlands of yellow and white jasmine and red roses",
+      points: ["Traditional Tamil wedding ceremonies", "Kanchipuram silk sarees", "Temple-inspired gold bridal jewellery", "Jasmine and rose wedding garlands"] },
 
     { key: "kerala", name: "Kerala", line: "Kasavu Traditions",
-      photo: "", alt: "",
-      points: ["Traditional Kerala Kasavu attire", "Beautiful Kerala wedding settings", "Authentic Kerala wedding traditions"] },
+      photo: "kerala",
+      alt: "A Kerala Hindu wedding in Kannur: the groom in a white kurta and cream Kasavu mundu sits smiling beside the bride in a red and gold silk saree with jasmine flowers in her hair, with a tall lit brass nilavilakku oil lamp and a peacock finial beside them",
+      points: ["Traditional Kerala Kasavu attire", "The tall brass nilavilakku oil lamp", "Red and white wedding drapes", "Authentic Kerala wedding traditions"] },
 
     { key: "andhra-telangana", name: "Andhra Pradesh & Telangana", line: "Telugu Ceremonies",
       photo: "andhra-telangana",
