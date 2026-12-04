@@ -130,21 +130,8 @@
       <hr class="rule">
       <p>Choose exceptional professionals according to your event requirements and preferred budget.</p>
     </div>
-    <div class="grid grid-3">
-      <div class="card">
-        <h3>Hourly Service Rate</h3>
-        <p>Ideal for short receptions, guest welcome desks and brief engagements.</p>
-      </div>
-      <div class="card">
-        <h3>Half-Shift Service Rate</h3>
-        <p>Well suited to evening functions and ceremonies of a few hours.</p>
-      </div>
-      <div class="card">
-        <h3>Full-Shift Service Rate</h3>
-        <p>For complete celebrations, from the first guest to the final farewell.</p>
-      </div>
-    </div>
-    <p class="fine center" style="margin-top:20px">Rates are set by each Crew Member and shown openly on every profile. A separate Service Facilitation Fee applies to confirmed bookings and is always shown before you confirm.</p>
+    <div class="grid grid-3" id="rate-cards"></div>
+    <p class="fine center" style="margin-top:20px">These are our standard service rates, per Crew Member. A separate Service Facilitation Fee of 12% applies to confirmed bookings and is always shown in full before you confirm.</p>
   </div>
 </section>
 
@@ -257,6 +244,27 @@ document.addEventListener("DOMContentLoaded", function () {
     }).join("");
   }
   fillCrew("featured-crew", VIVA.CREW.filter(function (p) { return p.verified; }), 3);
+
+  /* The three service rates, taken from the words file. */
+  var rateSlot = document.getElementById("rate-cards");
+  if (rateSlot) {
+    var rateList = [
+      { name: "Hourly Service Rate", price: VIVA.RATES.hourly, unit: "per hour",
+        text: "Ideal for short receptions, guest welcome desks and brief engagements." },
+      { name: "Half-Shift Service Rate", price: VIVA.RATES.half, unit: "for " + VIVA.RATES.halfHours + " hours",
+        text: "Well suited to evening functions and ceremonies of a few hours." },
+      { name: "Full-Shift Service Rate", price: VIVA.RATES.full, unit: "for " + VIVA.RATES.fullHours + " hours",
+        text: "For complete celebrations, from the first guest to the final farewell." }
+    ];
+    rateSlot.innerHTML = rateList.map(function (r) {
+      return '<article class="card center">' +
+        '<h3>' + r.name + '</h3>' +
+        '<p class="price">' + VIVA.rupees(r.price) + '</p>' +
+        '<p class="price-unit">' + r.unit + '</p>' +
+        '<p class="mb0">' + r.text + '</p>' +
+      '</article>';
+    }).join("");
+  }
 });
 </script>
 </body>

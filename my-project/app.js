@@ -73,9 +73,9 @@ function crewCard(person, link) {
         '<span>' + person.events + ' events completed</span>' +
       '</div>' +
       '<div class="rates">' +
-        '<div class="rate-row"><span>' + VIVA.TERMS.hourlyRate + '</span><b>' + VIVA.rupees(person.hourly) + '</b></div>' +
-        '<div class="rate-row"><span>' + VIVA.TERMS.halfShiftRate + '</span><b>' + VIVA.rupees(person.half) + '</b></div>' +
-        '<div class="rate-row"><span>' + VIVA.TERMS.fullShiftRate + '</span><b>' + VIVA.rupees(person.full) + '</b></div>' +
+        '<div class="rate-row"><span>' + VIVA.RATE_LABELS.hourly + '</span><b>' + VIVA.rupees(person.hourly) + '</b></div>' +
+        '<div class="rate-row"><span>' + VIVA.RATE_LABELS.half + '</span><b>' + VIVA.rupees(person.half) + '</b></div>' +
+        '<div class="rate-row"><span>' + VIVA.RATE_LABELS.full + '</span><b>' + VIVA.rupees(person.full) + '</b></div>' +
       '</div>' +
       '<a class="btn btn-line btn-small" href="' + href + '">' + VIVA.BUTTONS.viewProfile + '</a>' +
     '</article>';

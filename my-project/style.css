@@ -290,6 +290,23 @@ img { max-width: 100%; }
 .badge-gold { border-color: var(--gold); background: #faf6e9; color: var(--gold-dark); }
 .badge-navy { border-color: var(--navy); background: var(--navy); color: #fff; }
 
+/* Big price on a rate card */
+.price {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 38px;
+  font-weight: 700;
+  color: var(--gold-dark);
+  margin: 6px 0 0;
+  line-height: 1.1;
+}
+.price-unit {
+  font-size: 13px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--grey);
+  margin: 0 0 14px;
+}
+
 /* Transparent rates box */
 .rates {
   border: 1px solid var(--line);

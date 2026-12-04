@@ -75,6 +75,30 @@ var VIVA = (function () {
     findStaff: "Discover Your Perfect Crew"
   };
 
+  /* ---------- 3b. Standard service rates ----------
+     Change a price here once and it changes on every page. */
+  var RATES = {
+    hourly: 99,        /* per hour */
+    half: 549,         /* half day = 5 hours */
+    full: 1199,        /* full day = 10 hours */
+    halfHours: 5,
+    fullHours: 10
+  };
+
+  /* The words shown next to each price. */
+  var RATE_LABELS = {
+    hourly: "Hourly Service Rate · per hour",
+    half: "Half-Shift Service Rate · " + RATES.halfHours + " hours",
+    full: "Full-Shift Service Rate · " + RATES.fullHours + " hours"
+  };
+
+  /* What a Crew Member keeps after the 12% Service Facilitation Fee. */
+  var FACILITATION_FEE_PERCENT = 12;
+
+  function crewIncome(serviceRate) {
+    return Math.round(serviceRate * (100 - FACILITATION_FEE_PERCENT) / 100);
+  }
+
   /* ---------- 4. Booking statuses (the real status is always shown) ---------- */
   var BOOKING_STATUS = {
     invitationSent: "Invitation Sent",
@@ -106,14 +130,14 @@ var VIVA = (function () {
 
   /* ---------- 7. Sample crew members (demo data for the website) ---------- */
   var CREW = [
-    { id: "arjun",  name: "Arjun Mehta",     role: "Banquet Service Professional", city: "Mumbai",    exp: "6 years",  verified: true,  rating: "4.9", events: 128, hourly: 450, half: 1600, full: 2900, tags: ["Weddings", "Corporate"] },
-    { id: "priya",  name: "Priya Nair",      role: "Guest Relations Hostess",      city: "Bengaluru", exp: "5 years",  verified: true,  rating: "4.8", events: 96,  hourly: 400, half: 1450, full: 2600, tags: ["Hospitality", "Receptions"] },
-    { id: "rohit",  name: "Rohit Sharma",    role: "Event Steward",               city: "Delhi NCR", exp: "7 years",  verified: true,  rating: "4.9", events: 174, hourly: 480, half: 1700, full: 3100, tags: ["Corporate", "Large Events"] },
-    { id: "sneha",  name: "Sneha Iyer",      role: "Childcare & Family Assistant",city: "Chennai",   exp: "4 years",  verified: true,  rating: "5.0", events: 62,  hourly: 380, half: 1350, full: 2400, tags: ["Family Care"] },
-    { id: "imran",  name: "Imran Qureshi",   role: "Culinary Service Crew",       city: "Hyderabad", exp: "8 years",  verified: true,  rating: "4.8", events: 203, hourly: 500, half: 1800, full: 3300, tags: ["Culinary", "Live Counters"] },
-    { id: "kavya",  name: "Kavya Reddy",     role: "Event Coordinator Support",   city: "Pune",      exp: "3 years",  verified: false, rating: "4.6", events: 34,  hourly: 350, half: 1250, full: 2200, tags: ["Celebrations"] },
-    { id: "vikram", name: "Vikram Singh",    role: "Guest Services Professional", city: "Jaipur",    exp: "9 years",  verified: true,  rating: "4.9", events: 241, hourly: 520, half: 1850, full: 3400, tags: ["Signature Weddings"] },
-    { id: "ananya", name: "Ananya Bose",     role: "Hospitality Hostess",         city: "Kolkata",   exp: "5 years",  verified: true,  rating: "4.7", events: 88,  hourly: 390, half: 1400, full: 2500, tags: ["Hospitality", "Celebrations"] }
+    { id: "arjun",  name: "Arjun Mehta",     role: "Banquet Service Professional", city: "Mumbai",    exp: "6 years",  verified: true,  rating: "4.9", events: 128, hourly: RATES.hourly, half: RATES.half, full: RATES.full, tags: ["Weddings", "Corporate"] },
+    { id: "priya",  name: "Priya Nair",      role: "Guest Relations Hostess",      city: "Bengaluru", exp: "5 years",  verified: true,  rating: "4.8", events: 96,  hourly: RATES.hourly, half: RATES.half, full: RATES.full, tags: ["Hospitality", "Receptions"] },
+    { id: "rohit",  name: "Rohit Sharma",    role: "Event Steward",               city: "Delhi NCR", exp: "7 years",  verified: true,  rating: "4.9", events: 174, hourly: RATES.hourly, half: RATES.half, full: RATES.full, tags: ["Corporate", "Large Events"] },
+    { id: "sneha",  name: "Sneha Iyer",      role: "Childcare & Family Assistant",city: "Chennai",   exp: "4 years",  verified: true,  rating: "5.0", events: 62,  hourly: RATES.hourly, half: RATES.half, full: RATES.full, tags: ["Family Care"] },
+    { id: "imran",  name: "Imran Qureshi",   role: "Culinary Service Crew",       city: "Hyderabad", exp: "8 years",  verified: true,  rating: "4.8", events: 203, hourly: RATES.hourly, half: RATES.half, full: RATES.full, tags: ["Culinary", "Live Counters"] },
+    { id: "kavya",  name: "Kavya Reddy",     role: "Event Coordinator Support",   city: "Pune",      exp: "3 years",  verified: false, rating: "4.6", events: 34,  hourly: RATES.hourly, half: RATES.half, full: RATES.full, tags: ["Celebrations"] },
+    { id: "vikram", name: "Vikram Singh",    role: "Guest Services Professional", city: "Jaipur",    exp: "9 years",  verified: true,  rating: "4.9", events: 241, hourly: RATES.hourly, half: RATES.half, full: RATES.full, tags: ["Signature Weddings"] },
+    { id: "ananya", name: "Ananya Bose",     role: "Hospitality Hostess",         city: "Kolkata",   exp: "5 years",  verified: true,  rating: "4.7", events: 88,  hourly: RATES.hourly, half: RATES.half, full: RATES.full, tags: ["Hospitality", "Celebrations"] }
   ];
 
   /* ---------- 8. Revenue categories (Management Portal only) ---------- */
@@ -160,6 +184,10 @@ var VIVA = (function () {
     BRAND: BRAND,
     TERMS: TERMS,
     BUTTONS: BUTTONS,
+    RATES: RATES,
+    RATE_LABELS: RATE_LABELS,
+    FACILITATION_FEE_PERCENT: FACILITATION_FEE_PERCENT,
+    crewIncome: crewIncome,
     BOOKING_STATUS: BOOKING_STATUS,
     VERIFY_STATUS: VERIFY_STATUS,
     SERVICES: SERVICES,
