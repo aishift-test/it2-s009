@@ -245,8 +245,9 @@ var VIVA = (function () {
       points: ["Traditional red and white bridal sarees", "Authentic Bengali wedding rituals", "Traditional topor and mukut", "Beautiful Bengali wedding decorations"] },
 
     { key: "uttar-pradesh-bihar", name: "Uttar Pradesh & Bihar", line: "North Indian Traditions",
-      photo: "", alt: "",
-      points: ["Traditional Hindu wedding ceremonies", "Regional bridal clothing", "Beautiful mandap decorations", "Traditional wedding rituals"] },
+      photo: "uttar-pradesh-bihar",
+      alt: "A North Indian bride's hands in close-up: deep red mehndi patterns, a stack of red and gold chooda bangles with hanging gold kalire tassels, resting on a red bridal lehenga embroidered with gold zari, with warm out-of-focus fairy lights behind",
+      points: ["Traditional Hindu wedding ceremonies", "Red bridal lehengas and traditional jewellery", "Beautifully decorated mandaps", "Varmala, pheras and other rituals"] },
 
     { key: "kashmir", name: "Kashmir", line: "Kashmiri Traditions",
       photo: "", alt: "",

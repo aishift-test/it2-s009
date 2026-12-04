@@ -31,6 +31,7 @@ on the website.
 | andhra-telangana | [Indian Telugu Hindu wedding](https://commons.wikimedia.org/wiki/File:Indian_Telugu_Hindu_wedding.jpg) | Doctorpori | CC BY-SA 4.0 |
 | karnataka | [Kodagu Gowda Dress](https://commons.wikimedia.org/wiki/File:Kodagu_Gowda_Dress.jpg) | Pavan | CC BY-SA 4.0 |
 | west-bengal | [Portrait of a Bengali Bride 21](https://commons.wikimedia.org/wiki/File:Portrait_of_a_Bengali_Bride_21.jpg) | Goutam1962 | CC BY-SA 4.0 |
+| uttar-pradesh-bihar | [Hindu Bride from Bihar](https://commons.wikimedia.org/wiki/File:Hindu_Bride_from_bihar.jpg) | Delhi bird | CC BY-SA 4.0 |
 
 Note on Kerala: freely licensed photos of a Kerala bride in the cream Kasavu
 saree could not be found. This photo is a genuine Kerala Hindu wedding, and
