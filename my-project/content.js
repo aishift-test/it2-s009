@@ -250,8 +250,9 @@ var VIVA = (function () {
       points: ["Traditional Hindu wedding ceremonies", "Red bridal lehengas and traditional jewellery", "Beautifully decorated mandaps", "Varmala, pheras and other rituals"] },
 
     { key: "kashmir", name: "Kashmir", line: "Kashmiri Traditions",
-      photo: "", alt: "",
-      points: ["Traditional Kashmiri bridal attire", "Beautiful Kashmiri wedding settings", "Authentic regional cultural elements"] },
+      photo: "kashmir",
+      alt: "A Kashmiri Pandit wedding: the bride and groom seated under a red canopy covered with yellow marigolds, the groom in a red and gold turban with a sehra, the bride in red and gold with a nath nose ring and heavy gold jewellery",
+      points: ["Traditional Kashmiri bridal attire", "The nath and traditional Kashmiri jewellery", "Kashmiri Pandit wedding rituals", "Beautiful Kashmiri wedding settings"] },
 
     { key: "goa", name: "Goa", line: "Goan Celebrations",
       photo: "goa",
