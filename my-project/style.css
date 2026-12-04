@@ -24,8 +24,8 @@
   /* Darker versions of the same colours, for small text on light backgrounds.
      The bright gold/green/amber/red are easy to see as shapes, but too light
      for small words. These pass the 4.5:1 readability rule. */
-  --gold-ink: #7a6529;
-  --gold-price: #9a8339;
+  --gold-ink: #6f5b23;
+  --gold-price: #85702e;
   --amber-ink: #8a6414;
   --green-ink: #1f6b42;
   --red-ink: #9b2f22;
