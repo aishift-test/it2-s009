@@ -4,19 +4,19 @@
 
 :root {
   /* The brand colours */
-  --navy: #101b2d;        /* Deep Midnight Navy */
-  --navy-panel: #17253b;
-  --navy-deep: #0b1421;
+  --burgundy: #101b2d;        /* Deep Midnight Navy */
+  --burgundy-panel: #17253b;
+  --burgundy-deep: #0b1421;
   --gold: #c6a66b;        /* Champagne Gold */
   --gold-soft: #dcc79b;
   --gold-dark: #a9884e;
-  --cream: #faf8f3;       /* Warm Ivory */
-  --cream-2: #f1ede4;
+  --ivory: #faf8f3;       /* Warm Ivory */
+  --beige: #f1ede4;
   --ink: #292929;         /* Elegant Charcoal */
   --grey: #6b6b6b;        /* Muted text. The brand sheet says #777777, but
                              that is only 4.2:1 on ivory. #6b6b6b is 5.0:1,
                              so it passes the 4.5:1 readability rule. */
-  --grey-blue: #b9c1d4;
+  --on-dark: #b9c1d4;
   --line: #e4dfd3;
   --line-dark: #22314a;
   --green: #2f8f5b;
@@ -45,7 +45,7 @@ body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   color: var(--grey);
-  background: var(--cream);
+  background: var(--ivory);
   line-height: 1.65;
   font-size: 17px;
 }
@@ -68,11 +68,11 @@ img { max-width: 100%; }
 .wrap { max-width: 1080px; margin: 0 auto; }
 .section { padding: 56px 20px; }
 .section-tight { padding: 36px 20px; }
-.cream { background: var(--cream); }
-.cream-2 { background: var(--cream-2); }
-.navy { background: var(--navy); color: var(--grey-blue); }
+.cream { background: var(--ivory); }
+.cream-2 { background: var(--beige); }
+.navy { background: var(--burgundy); color: var(--on-dark); }
 .navy h1, .navy h2, .navy h3, .navy h4 { color: #fff; }
-.navy p { color: var(--grey-blue); }
+.navy p { color: var(--on-dark); }
 .center { text-align: center; }
 .gold { color: var(--gold); }
 .muted { color: var(--grey); }
@@ -115,7 +115,7 @@ img { max-width: 100%; }
   border-radius: 999px;
   border: 1px solid var(--gold);
   background: var(--gold);
-  color: var(--navy-deep);
+  color: var(--burgundy-deep);
   font-size: 15.5px;
   font-weight: 700;
   letter-spacing: .3px;
@@ -132,10 +132,10 @@ img { max-width: 100%; }
 .btn-ghost:hover { background: rgba(194, 170, 87, .14); border-color: var(--gold); }
 .btn-line {
   background: transparent;
-  color: var(--navy);
-  border-color: var(--navy);
+  color: var(--burgundy);
+  border-color: var(--burgundy);
 }
-.btn-line:hover { background: var(--navy); color: #fff; }
+.btn-line:hover { background: var(--burgundy); color: #fff; }
 .btn-small { padding: 9px 18px; font-size: 14px; }
 .btn-wide { display: block; width: 100%; text-align: center; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -151,7 +151,7 @@ img { max-width: 100%; }
   justify-content: space-between;
   gap: 12px;
   padding: 13px 20px;
-  background: var(--navy-deep);
+  background: var(--burgundy-deep);
   border-bottom: 1px solid var(--line-dark);
 }
 .logo {
@@ -213,7 +213,7 @@ img { max-width: 100%; }
   top: 100%;
   left: 0;
   right: 0;
-  background: var(--navy-deep);
+  background: var(--burgundy-deep);
   border-bottom: 1px solid var(--line-dark);
   padding: 10px 20px 18px;
 }
@@ -253,7 +253,7 @@ img { max-width: 100%; }
   position: relative;
   overflow: hidden;
   background: linear-gradient(165deg, #1f2640 0%, #171d33 62%, #101427 100%);
-  color: var(--grey-blue);
+  color: var(--on-dark);
   padding: 76px 20px 68px;
   text-align: center;
   border-bottom: 1px solid var(--line-dark);
@@ -287,7 +287,7 @@ img { max-width: 100%; }
 .band {
   position: relative;
   overflow: hidden;
-  background: var(--navy-deep);
+  background: var(--burgundy-deep);
   color: #fff;
   padding: 64px 20px;
   text-align: center;
@@ -319,7 +319,7 @@ img { max-width: 100%; }
   position: relative;
   overflow: hidden;
   border-radius: var(--radius);
-  background: var(--navy-deep);
+  background: var(--burgundy-deep);
   border: 1px solid var(--line);
   margin: 0;
 }
@@ -354,7 +354,7 @@ img { max-width: 100%; }
   border-radius: var(--radius);
   overflow: hidden;
   border: 1px solid var(--line-dark);
-  background: var(--navy-deep);
+  background: var(--burgundy-deep);
 }
 .split-photo img {
   width: 100%;
@@ -388,8 +388,8 @@ img { max-width: 100%; }
   padding: 24px;
 }
 .card + .card { margin-top: 16px; }
-.card-quiet { background: var(--cream-2); border-color: #e6e1d3; }
-.navy .card { background: var(--navy-panel); border-color: var(--line-dark); }
+.card-quiet { background: var(--beige); border-color: #e6e1d3; }
+.navy .card { background: var(--burgundy-panel); border-color: var(--line-dark); }
 
 .grid { display: grid; gap: 16px; }
 .grid-2, .grid-3, .grid-4 { display: grid; gap: 16px; }
@@ -422,7 +422,7 @@ img { max-width: 100%; }
   height: 58px;
   flex: 0 0 58px;
   border-radius: 50%;
-  background: var(--navy);
+  background: var(--burgundy);
   color: var(--gold);
   display: flex;
   align-items: center;
@@ -447,13 +447,13 @@ img { max-width: 100%; }
   padding: 4px 11px;
   border-radius: 999px;
   border: 1px solid var(--line);
-  background: var(--cream-2);
+  background: var(--beige);
   color: var(--grey);
 }
 .badge-verified { border-color: #a9d3b8; background: #eaf6ee; color: var(--green-ink); }
 .badge-review { border-color: #ddc98f; background: #fbf4e2; color: var(--amber-ink); }
 .badge-gold { border-color: var(--gold); background: #faf6e9; color: var(--gold-ink); }
-.badge-navy { border-color: var(--navy); background: var(--navy); color: #fff; }
+.badge-navy { border-color: var(--burgundy); background: var(--burgundy); color: #fff; }
 
 /* Big price on a rate card */
 .price {
@@ -548,7 +548,7 @@ textarea { min-height: 110px; resize: vertical; }
   border-radius: 50%;
   background: var(--gold);
 }
-.navy .ticks li { color: var(--grey-blue); }
+.navy .ticks li { color: var(--on-dark); }
 
 /* ---------- Message boxes ---------- */
 .note {
@@ -559,7 +559,7 @@ textarea { min-height: 110px; resize: vertical; }
   font-size: 15px;
   margin: 0 0 16px;
 }
-.note-soft { background: var(--cream-2); border-left-color: var(--gold-dark); }
+.note-soft { background: var(--beige); border-left-color: var(--gold-dark); }
 .note-ok { border-left-color: var(--green); background: #f2faf5; }
 .note-warn { border-left-color: var(--amber); background: #fdf8ec; }
 .note-err { border-left-color: var(--red); background: #fdf1ef; }
@@ -568,10 +568,10 @@ textarea { min-height: 110px; resize: vertical; }
 /* ---------- Dashboard layout ---------- */
 .dash { display: grid; gap: 18px; }
 .dash-side {
-  background: var(--navy);
+  background: var(--burgundy);
   border-radius: var(--radius);
   padding: 18px;
-  color: var(--grey-blue);
+  color: var(--on-dark);
 }
 .dash-side h3 { font-size: 15px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
 .side-link {
@@ -583,8 +583,8 @@ textarea { min-height: 110px; resize: vertical; }
   font-size: 15px;
   border: 1px solid transparent;
 }
-.side-link:hover { background: var(--navy-panel); border-color: var(--line-dark); }
-.side-link.active { background: var(--navy-panel); border-color: var(--gold-dark); color: #fff; }
+.side-link:hover { background: var(--burgundy-panel); border-color: var(--line-dark); }
+.side-link.active { background: var(--burgundy-panel); border-color: var(--gold-dark); color: #fff; }
 
 .panel {
   background: #fff;
@@ -634,7 +634,7 @@ textarea { min-height: 110px; resize: vertical; }
 
 /* ---------- Footer ---------- */
 .foot {
-  background: var(--navy-deep);
+  background: var(--burgundy-deep);
   color: #9aa4bd;
   padding: 44px 20px 30px;
   font-size: 15px;
@@ -716,7 +716,7 @@ textarea { min-height: 110px; resize: vertical; }
 /* A region we do not have a photograph for yet: same shape, no picture. */
 .region-blank {
   aspect-ratio: 4 / 3;
-  background: var(--navy-deep);
+  background: var(--burgundy-deep);
   border-bottom: 2px solid var(--gold);
   display: flex;
   align-items: center;
