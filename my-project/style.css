@@ -8,7 +8,10 @@
   --maroon: #800020;          /* Royal Maroon - the main brand colour */
   --maroon-soft: #9c1c3c;
   --burgundy: #4a1025;        /* Deep Burgundy - footer and dark sections */
-  --burgundy-panel: #5c1730;
+  --burgundy-panel: #5c1730;  /* a touch lighter, for cards on burgundy */
+  /* A deeper shade of the same burgundy. It is used only where words sit
+     on top of a photograph, because a photo needs a darker backing to
+     stay easy to read. Everywhere else the exact five colours are used. */
   --burgundy-deep: #35091a;
   --gold: #c9a44c;            /* Antique Gold - borders and decoration */
   --gold-soft: #e0c47f;
@@ -34,7 +37,7 @@
      Antique gold itself is only 2.2:1 on ivory, so it must never carry
      small text - use --gold-ink for that instead. */
   --gold-ink: #6f5518;
-  --gold-price: #7a5c14;
+  --gold-price: #6f5518;   /* deep gold for prices: 5.0:1 on beige, 6.7:1 on ivory */
   --amber-ink: #8a6414;
   --green-ink: #1f6b42;
   --red-ink: #9b2f22;
@@ -257,11 +260,31 @@ img { max-width: 100%; }
 /* A golden underline appears under the words on hover. */
 .menu a:hover { color: var(--gold-ink); border-bottom-color: var(--gold); }
 .menu a.active { color: var(--gold-ink); border-bottom-color: var(--gold); }
-.menu a.menu-join { color: var(--maroon); font-weight: 700; }
+/* The main call to action in the bar. It looks like a real button,
+   so the eye finds it first. */
+.menu a.menu-join {
+  margin: 12px 0 2px;
+  padding: 12px 22px;
+  background: var(--maroon);
+  color: var(--ivory);
+  border: 1px solid var(--maroon);
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 15.5px;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(128, 0, 32, .22);
+}
+.menu a.menu-join:hover,
+.menu a.menu-join.active {
+  background: var(--burgundy);
+  border-color: var(--burgundy);
+  color: var(--ivory);
+  box-shadow: 0 8px 22px rgba(201, 164, 76, .42);
+}
 
 /* ---------- Photography ----------
    Every photo sits in a <picture class="media"> behind the words.
-   If a photo fails to load, the navy background shows instead. */
+   If a photo fails to load, the deep burgundy background shows instead. */
 .media {
   position: absolute;
   inset: 0;
@@ -287,9 +310,9 @@ img { max-width: 100%; }
   text-align: center;
   border-bottom: 1px solid var(--line-dark);
 }
-/* A light navy wash over the whole photo, then a stronger navy panel
-   behind the words. The photo stays visible around the panel, and the
-   words sit on solid colour, so they are always easy to read. */
+/* A light burgundy wash over the whole photo, then a stronger burgundy
+   panel behind the words. The photo stays visible around the panel, and
+   the words sit on solid colour, so they are always easy to read. */
 .hero::after {
   content: "";
   position: absolute;
@@ -419,6 +442,13 @@ img { max-width: 100%; }
 .card + .card { margin-top: 16px; }
 .card-quiet { background: var(--beige); border-color: #dccdb0; }
 .dark .card { background: var(--burgundy-panel); border-color: var(--line-dark); }
+/* On a burgundy card a maroon button would blend into the background,
+   so inside a dark section every button wears a fine golden edge. */
+.dark .btn { border-color: var(--gold); box-shadow: 0 4px 16px rgba(201, 164, 76, .22); }
+.dark .btn:hover { border-color: var(--gold-soft); box-shadow: 0 8px 22px rgba(201, 164, 76, .46); }
+/* A maroon outline button would disappear on burgundy, so it turns cream. */
+.dark .btn-line { background: transparent; color: var(--ivory); border-color: var(--gold); }
+.dark .btn-line:hover { background: var(--maroon); color: var(--ivory); border-color: var(--maroon); }
 
 .grid { display: grid; gap: 16px; }
 .grid-2, .grid-3, .grid-4 { display: grid; gap: 16px; }
@@ -482,7 +512,7 @@ img { max-width: 100%; }
 .badge-verified { border-color: #a9d3b8; background: #eaf6ee; color: var(--green-ink); }
 .badge-review { border-color: #ddc98f; background: #fbf4e2; color: var(--amber-ink); }
 .badge-gold { border-color: var(--gold); background: #faf6e9; color: var(--gold-ink); }
-.badge-navy { border-color: var(--burgundy); background: var(--burgundy); color: #fff; }
+.badge-dark { border-color: var(--burgundy); background: var(--burgundy); color: #fff; }
 
 /* Big price on a rate card */
 .price {
@@ -663,7 +693,7 @@ textarea { min-height: 110px; resize: vertical; }
 
 /* ---------- Footer ---------- */
 .foot {
-  background: var(--burgundy-deep);
+  background: var(--burgundy);      /* Deep Burgundy - the footer colour */
   color: #c4ab86;
   padding: 44px 20px 30px;
   font-size: 15px;
@@ -719,6 +749,9 @@ textarea { min-height: 110px; resize: vertical; }
   }
   .menu a { padding: 4px 0; font-size: 15px; border-bottom: 2px solid transparent; }
   .menu a:hover, .menu a.active { border-bottom-color: var(--gold); color: var(--gold-ink); }
+  /* On a wide screen the call to action sits inline as a small pill. */
+  .menu a.menu-join { margin: 0; padding: 10px 20px; font-size: 14.5px; border: 1px solid var(--maroon); }
+  .menu a.menu-join:hover, .menu a.menu-join.active { border-color: var(--burgundy); }
   .grid-3 { grid-template-columns: repeat(3, 1fr); }
   .grid-4 { grid-template-columns: repeat(4, 1fr); }
   .stats { grid-template-columns: repeat(4, 1fr); }
