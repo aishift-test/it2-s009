@@ -28,6 +28,8 @@ var VIVA = (function () {
     crewMembership: "Crew Membership",
     membershipEnrollment: "Membership Enrollment",
     serviceFacilitationFee: "Service Facilitation Fee",
+    serviceCharge: "Service Charge",
+    totalPayable: "Total Payable",
     serviceRates: "Service Rates",
     hourlyRate: "Hourly Service Rate",
     halfShiftRate: "Half-Shift Service Rate",
@@ -76,11 +78,13 @@ var VIVA = (function () {
   };
 
   /* ---------- 3b. Standard service rates ----------
-     Change a price here once and it changes on every page. */
+     These are suggested starting rates only.
+     Change a price here once and it changes on every page.
+     A Crew Member may set their own rates in their profile - see below. */
   var RATES = {
-    hourly: 99,        /* per hour */
-    half: 549,         /* half day = 5 hours */
-    full: 1199,        /* full day = 10 hours */
+    hourly: 149,       /* per hour */
+    half: 699,         /* half shift = 5 hours */
+    full: 1299,        /* full shift = 10 hours */
     halfHours: 5,
     fullHours: 10
   };
@@ -102,6 +106,62 @@ var VIVA = (function () {
 
   function hostTotal(serviceRate) {
     return serviceRate + facilitationFee(serviceRate);
+  }
+
+  /* The three amounts shown to the Event Host, kept apart and always in
+     this order: the Crew Member's service charge, the fee, then the total. */
+  function priceBreakdown(serviceRate) {
+    var serviceCharge = Math.round(Number(serviceRate) || 0);
+    var fee = facilitationFee(serviceCharge);
+    return {
+      serviceCharge: serviceCharge,
+      facilitationFee: fee,
+      total: serviceCharge + fee
+    };
+  }
+
+  /* ---------- 3c. A Crew Member's own service rates ----------
+     Every Crew Member starts on the standard rates above, and may set
+     their own rates in their profile. Those rates are kept in this
+     browser only (there is no server). */
+  var CREW_RATES_KEY = "viva_crew_rates";
+
+  function readAllCrewRates() {
+    try {
+      var saved = JSON.parse(localStorage.getItem(CREW_RATES_KEY) || "{}");
+      return (saved && typeof saved === "object") ? saved : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  /* The rates a Crew Member charges. Falls back to the standard rates. */
+  function crewRates(id) {
+    var mine = readAllCrewRates()[id] || {};
+    function pick(key) {
+      var value = Number(mine[key]);
+      return value > 0 ? Math.round(value) : RATES[key];
+    }
+    return { hourly: pick("hourly"), half: pick("half"), full: pick("full") };
+  }
+
+  /* Save the rates a Crew Member typed into their profile. */
+  function saveCrewRates(id, rates) {
+    var all = readAllCrewRates();
+    var mine = {
+      hourly: Number(rates.hourly) > 0 ? Math.round(Number(rates.hourly)) : RATES.hourly,
+      half:   Number(rates.half)   > 0 ? Math.round(Number(rates.half))   : RATES.half,
+      full:   Number(rates.full)   > 0 ? Math.round(Number(rates.full))   : RATES.full
+    };
+    all[id] = mine;
+    try { localStorage.setItem(CREW_RATES_KEY, JSON.stringify(all)); } catch (e) {}
+    return mine;
+  }
+
+  /* The service charge for one shift, for one Crew Member. */
+  function rateFor(id, shift) {
+    var rates = crewRates(id);
+    return shift === "half" ? rates.half : (shift === "full" ? rates.full : rates.hourly);
   }
 
   /* ---------- 4. Booking statuses (the real status is always shown) ---------- */
@@ -194,6 +254,10 @@ var VIVA = (function () {
     FACILITATION_FEE_PERCENT: FACILITATION_FEE_PERCENT,
     facilitationFee: facilitationFee,
     hostTotal: hostTotal,
+    priceBreakdown: priceBreakdown,
+    crewRates: crewRates,
+    saveCrewRates: saveCrewRates,
+    rateFor: rateFor,
     BOOKING_STATUS: BOOKING_STATUS,
     VERIFY_STATUS: VERIFY_STATUS,
     SERVICES: SERVICES,

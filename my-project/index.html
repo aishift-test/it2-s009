@@ -236,7 +236,7 @@
       <p>Choose exceptional professionals according to your event requirements and preferred budget.</p>
     </div>
     <div class="grid grid-3" id="rate-cards"></div>
-    <p class="fine center" style="margin-top:20px">These are our standard service rates, per Crew Member. The Event Host also pays a Service Facilitation Fee of 12%, which is always shown in full before you confirm. The Crew Member receives the full service rate.</p>
+    <p class="fine center" style="margin-top:20px">These are our standard starting rates, per Crew Member. Each Crew Member may set their own service rates in their profile, so the rates you see on a profile are the rates that apply. The Event Host also pays a Service Facilitation Fee of 12%, which is always shown in full before you confirm. The Crew Member receives the full service charge.</p>
   </div>
 </section>
 
@@ -368,11 +368,15 @@ document.addEventListener("DOMContentLoaded", function () {
         text: "For complete celebrations, from the first guest to the final farewell." }
     ];
     rateSlot.innerHTML = rateList.map(function (r) {
+      var price = VIVA.priceBreakdown(r.price);
       return '<article class="card center">' +
         '<h3>' + r.name + '</h3>' +
-        '<p class="price">' + VIVA.rupees(r.price) + '</p>' +
+        '<p class="price">' + VIVA.rupees(price.serviceCharge) + '</p>' +
         '<p class="price-unit">' + r.unit + '</p>' +
         '<p class="mb0">' + r.text + '</p>' +
+        '<p class="fine" style="margin-top:12px">Service Facilitation Fee (' +
+          VIVA.FACILITATION_FEE_PERCENT + '%): ' + VIVA.rupees(price.facilitationFee) +
+          '<br>Total Payable by Event Host: ' + VIVA.rupees(price.total) + '</p>' +
       '</article>';
     }).join("");
   }

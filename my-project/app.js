@@ -57,6 +57,10 @@ function crewCard(person, link) {
 
   var href = link || ("crew-profile.html?id=" + person.id);
 
+  /* The rates this Crew Member actually charges: their own if they set
+     them in their profile, otherwise the standard rates. */
+  var rates = VIVA.crewRates(person.id);
+
   return '' +
     '<article class="crew-card">' +
       '<div class="crew-top">' +
@@ -73,9 +77,9 @@ function crewCard(person, link) {
         '<span>' + person.events + ' events completed</span>' +
       '</div>' +
       '<div class="rates">' +
-        '<div class="rate-row"><span>' + VIVA.RATE_LABELS.hourly + '</span><b>' + VIVA.rupees(person.hourly) + '</b></div>' +
-        '<div class="rate-row"><span>' + VIVA.RATE_LABELS.half + '</span><b>' + VIVA.rupees(person.half) + '</b></div>' +
-        '<div class="rate-row"><span>' + VIVA.RATE_LABELS.full + '</span><b>' + VIVA.rupees(person.full) + '</b></div>' +
+        '<div class="rate-row"><span>' + VIVA.RATE_LABELS.hourly + '</span><b>' + VIVA.rupees(rates.hourly) + '</b></div>' +
+        '<div class="rate-row"><span>' + VIVA.RATE_LABELS.half + '</span><b>' + VIVA.rupees(rates.half) + '</b></div>' +
+        '<div class="rate-row"><span>' + VIVA.RATE_LABELS.full + '</span><b>' + VIVA.rupees(rates.full) + '</b></div>' +
       '</div>' +
       '<a class="btn btn-line btn-small" href="' + href + '">' + VIVA.BUTTONS.viewProfile + '</a>' +
     '</article>';

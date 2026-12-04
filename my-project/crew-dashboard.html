@@ -77,7 +77,7 @@
             <div class="rates">
               <div class="rate-row"><span>Date</span><b>14 February</b></div>
               <div class="rate-row"><span>Service Duration</span><b>Full-Shift Service &middot; 10 hours</b></div>
-              <div class="rate-row"><span>Your Rate</span><b>&#8377;1,199</b></div>
+              <div class="rate-row"><span>Your Rate</span><b id="rate-invite-full">&#8377;0</b></div>
               <div class="rate-row"><span>Crew Members Needed</span><b>4</b></div>
             </div>
             <div class="btn-row" style="margin-top:14px">
@@ -94,7 +94,7 @@
             <div class="rates">
               <div class="rate-row"><span>Date</span><b>2 March</b></div>
               <div class="rate-row"><span>Service Duration</span><b>Half-Shift Service &middot; 5 hours</b></div>
-              <div class="rate-row"><span>Your Rate</span><b>&#8377;549</b></div>
+              <div class="rate-row"><span>Your Rate</span><b id="rate-invite-half">&#8377;0</b></div>
             </div>
           </div>
         </div>
@@ -131,17 +131,17 @@
         <div class="panel dash-panel hide" id="panel-income">
           <div class="panel-head"><h3>Your Income</h3><p class="fine mb0">Amounts you have earned from completed experiences</p></div>
           <div class="stats">
-            <div class="stat"><span class="stat-num">&#8377;14,388</span><span class="stat-label">This Month</span></div>
-            <div class="stat"><span class="stat-num">&#8377;1,53,472</span><span class="stat-label">Total Earned</span></div>
-            <div class="stat"><span class="stat-num">128</span><span class="stat-label">Experiences</span></div>
+            <div class="stat"><span class="stat-num" id="income-month">&#8377;0</span><span class="stat-label">This Month</span></div>
+            <div class="stat"><span class="stat-num" id="income-total">&#8377;0</span><span class="stat-label">Total Earned</span></div>
+            <div class="stat"><span class="stat-num" id="income-events">0</span><span class="stat-label">Experiences</span></div>
             <div class="stat"><span class="stat-num">4.9</span><span class="stat-label">Guest Rating</span></div>
           </div>
           <table class="table" style="margin-top:18px">
             <thead><tr><th>Celebration</th><th>Date</th><th>Service Rate</th><th>Your Income</th></tr></thead>
             <tbody>
-              <tr><td>Signature Wedding</td><td>18 January</td><td>&#8377;1,199</td><td class="num">&#8377;1,199</td></tr>
-              <tr><td>Anniversary Dinner</td><td>9 January</td><td>&#8377;549</td><td class="num">&#8377;549</td></tr>
-              <tr><td>Corporate Launch</td><td>27 December</td><td>&#8377;1,199</td><td class="num">&#8377;1,199</td></tr>
+              <tr><td>Signature Wedding</td><td>18 January</td><td id="inc-full">&#8377;0</td><td class="num" id="inc-full-2">&#8377;0</td></tr>
+              <tr><td>Anniversary Dinner</td><td>9 January</td><td id="inc-half">&#8377;0</td><td class="num" id="inc-half-2">&#8377;0</td></tr>
+              <tr><td>Corporate Launch</td><td>27 December</td><td id="inc-full-3">&#8377;0</td><td class="num" id="inc-full-4">&#8377;0</td></tr>
             </tbody>
           </table>
           <p class="fine" style="margin-top:12px">Your Income is the full service rate. The Service Facilitation Fee of 12% is paid by the Event Host on top of your rate, so it never reduces what you earn.</p>
@@ -171,24 +171,26 @@
 
         <!-- Service Rate Management -->
         <div class="panel dash-panel hide" id="panel-rates">
-          <div class="panel-head"><h3>Service Rate Management</h3></div>
-          <p class="fine">Our standard service rates are shown below. They are displayed openly on your profile, so Event Hosts always know what to expect.</p>
+          <div class="panel-head"><h3 id="rate-panel-title">Service Rate Management</h3></div>
+          <p class="fine">Our standard service rates are shown below as a starting point. You may set your own rates here. They are displayed openly on your profile, so Event Hosts always know what to expect.</p>
           <div class="form-row">
             <div class="field">
               <label for="rate-hourly">Hourly Service Rate (&#8377; per hour)</label>
-              <input type="number" id="rate-hourly" value="99">
+              <input type="number" id="rate-hourly" min="1">
             </div>
             <div class="field">
               <label for="rate-half">Half-Shift Service Rate (&#8377; for 5 hours)</label>
-              <input type="number" id="rate-half" value="549">
+              <input type="number" id="rate-half" min="1">
             </div>
           </div>
           <div class="field">
             <label for="rate-full">Full-Shift Service Rate (&#8377; for 10 hours)</label>
-            <input type="number" id="rate-full" value="1199">
+            <input type="number" id="rate-full" min="1">
           </div>
           <button class="btn btn-line btn-small" type="button" id="rate-btn">Save Service Rates</button>
+          <button class="btn btn-line btn-small" type="button" id="rate-reset">Use Standard Rates</button>
           <p class="note note-ok hide" id="rate-saved" style="margin-top:14px">Your service rates have been saved.</p>
+          <div class="rates" id="rate-preview" style="margin-top:16px"></div>
           <p class="fine" style="margin-top:14px">These are your earnings rates. The Service Facilitation Fee is added for the Event Host and does not reduce what you earn.</p>
         </div>
 
@@ -313,8 +315,67 @@ document.addEventListener("DOMContentLoaded", function () {
       document.getElementById(noteId).classList.remove("hide");
     });
   }
-  sayHello("rate-btn", "rate-saved");
   sayHello("pref-btn", "pref-saved");
+
+  /* ---------- Service rates ----------
+     This dashboard belongs to one Crew Member. Their rates are kept in
+     this browser only, and every other page reads the same numbers. */
+  var wanted = new URLSearchParams(location.search).get("id");
+  var me = VIVA.CREW.filter(function (p) { return p.id === wanted; })[0] || VIVA.CREW[0];
+
+  function paintRates() {
+    var rates = VIVA.crewRates(me.id);
+    var onStandard = rates.hourly === VIVA.RATES.hourly
+                  && rates.half === VIVA.RATES.half
+                  && rates.full === VIVA.RATES.full;
+
+    document.getElementById("rate-hourly").value = rates.hourly;
+    document.getElementById("rate-half").value = rates.half;
+    document.getElementById("rate-full").value = rates.full;
+
+    document.getElementById("rate-panel-title").textContent =
+      "Service Rate Management · " + me.name;
+
+    document.getElementById("rate-invite-full").textContent = VIVA.rupees(rates.full);
+    document.getElementById("rate-invite-half").textContent = VIVA.rupees(rates.half);
+
+    ["inc-full", "inc-full-2", "inc-full-3", "inc-full-4"].forEach(function (id) {
+      document.getElementById(id).textContent = VIVA.rupees(rates.full);
+    });
+    ["inc-half", "inc-half-2"].forEach(function (id) {
+      document.getElementById(id).textContent = VIVA.rupees(rates.half);
+    });
+
+    document.getElementById("income-month").textContent = VIVA.rupees(rates.full * 12);
+    document.getElementById("income-total").textContent = VIVA.rupees(rates.full * me.events);
+    document.getElementById("income-events").textContent = me.events;
+
+    var price = VIVA.priceBreakdown(rates.full);
+    document.getElementById("rate-preview").innerHTML =
+      '<div class="rate-row"><span>Service Charge &middot; Full-Shift Service</span><b>' + VIVA.rupees(price.serviceCharge) + '</b></div>' +
+      '<div class="rate-row"><span>Service Facilitation Fee (' + VIVA.FACILITATION_FEE_PERCENT + '%)</span><b>' + VIVA.rupees(price.facilitationFee) + '</b></div>' +
+      '<div class="rate-row"><span><b>Total Payable by Event Host</b></span><b>' + VIVA.rupees(price.total) + '</b></div>' +
+      '<p class="fine" style="margin-top:10px">' +
+        (onStandard ? "You are on the standard starting rates." : "You have set your own service rates.") +
+      '</p>';
+  }
+  paintRates();
+
+  document.getElementById("rate-btn").addEventListener("click", function () {
+    VIVA.saveCrewRates(me.id, {
+      hourly: document.getElementById("rate-hourly").value,
+      half: document.getElementById("rate-half").value,
+      full: document.getElementById("rate-full").value
+    });
+    paintRates();
+    document.getElementById("rate-saved").classList.remove("hide");
+  });
+
+  document.getElementById("rate-reset").addEventListener("click", function () {
+    VIVA.saveCrewRates(me.id, VIVA.RATES);
+    paintRates();
+    document.getElementById("rate-saved").classList.remove("hide");
+  });
 
   /* Availability list. */
   var availList = document.getElementById("avail-list");

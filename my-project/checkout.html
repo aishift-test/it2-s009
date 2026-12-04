@@ -44,8 +44,8 @@
         <div class="panel">
           <div class="panel-head"><h3>Checkout Summary</h3></div>
           <div class="rates">
-            <div class="rate-row"><span>Service Rates</span><b id="line-rate">&#8377;0</b></div>
-            <div class="rate-row"><span>Service Facilitation Fee (12%)</span><b id="line-fee">&#8377;0</b></div>
+            <div class="rate-row"><span>Service Charge <span class="fine" id="line-rate-note"></span></span><b id="line-rate">&#8377;0</b></div>
+            <div class="rate-row"><span>Service Facilitation Fee (<span id="line-percent">12</span>%)</span><b id="line-fee">&#8377;0</b></div>
             <div class="rate-row"><span><b>Total Payable</b></span><b id="line-total">&#8377;0</b></div>
           </div>
           <p class="fine" style="margin-top:14px">The Service Facilitation Fee covers the arranging, coordination and support of your crew booking. It is the only charge VIVA CREW adds. Crew service rates go to the Crew Member.</p>
@@ -96,7 +96,7 @@
         <a href="portal.html">Management Portal</a>
       </div>
     </div>
-    <div class="foot-bottom"><span>&copy; VIVA CREW</span><span>Service Facilitation Fee: 12% of the service rate.</span></div>
+    <div class="foot-bottom"><span>&copy; VIVA CREW</span><span id="foot-fee">Service Facilitation Fee: 12% of the service charge.</span></div>
   </div>
 </footer>
 
@@ -105,6 +105,9 @@
 <script>
 document.addEventListener("DOMContentLoaded", function () {
   var FEE_PERCENT = VIVA.FACILITATION_FEE_PERCENT;
+  document.getElementById("foot-fee").textContent =
+    "Service Facilitation Fee: " + FEE_PERCENT + "% of the service charge.";
+
   var all = getBookings();
   var booking = all[0];
 
@@ -129,12 +132,15 @@ document.addEventListener("DOMContentLoaded", function () {
       '<div class="rate-row"><span>Status</span><span class="status s-sent">' + booking.status + '</span></div>' +
     '</div>';
 
-  var rate = Number(booking.rate) || 0;
-  var fee = Math.round(rate * FEE_PERCENT / 100);
+  /* The three amounts, kept apart: the Crew Member's service charge,
+     the Service Facilitation Fee, then the final payable amount. */
+  var price = VIVA.priceBreakdown(booking.rate);
 
-  document.getElementById("line-rate").textContent = VIVA.rupees(rate);
-  document.getElementById("line-fee").textContent = VIVA.rupees(fee);
-  document.getElementById("line-total").textContent = VIVA.rupees(rate + fee);
+  document.getElementById("line-percent").textContent = FEE_PERCENT;
+  document.getElementById("line-rate-note").textContent = booking.crew + "'s service charge";
+  document.getElementById("line-rate").textContent = VIVA.rupees(price.serviceCharge);
+  document.getElementById("line-fee").textContent = VIVA.rupees(price.facilitationFee);
+  document.getElementById("line-total").textContent = VIVA.rupees(price.total);
 
   document.getElementById("pay-btn").addEventListener("click", function () {
     document.getElementById("paid-note").classList.remove("hide");

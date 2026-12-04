@@ -159,15 +159,19 @@
 <script src="app.js"></script>
 <script>
 document.addEventListener("DOMContentLoaded", function () {
-  /* The service durations and their prices, taken from the words file. */
-  document.getElementById("shift").innerHTML =
-    '<option value="full">Full-Shift Service · ' + VIVA.RATES.fullHours + ' hours · ' + VIVA.rupees(VIVA.RATES.full) + '</option>' +
-    '<option value="half">Half-Shift Service · ' + VIVA.RATES.halfHours + ' hours · ' + VIVA.rupees(VIVA.RATES.half) + '</option>' +
-    '<option value="hourly">Hourly Service · ' + VIVA.rupees(VIVA.RATES.hourly) + ' per hour</option>';
-
   var wanted = new URLSearchParams(location.search).get("id");
   var person = VIVA.CREW.filter(function (p) { return p.id === wanted; })[0] || VIVA.CREW[0];
   var initials = person.name.split(" ").map(function (w) { return w.charAt(0); }).join("");
+
+  /* The rates this Crew Member charges: their own if they set them,
+     otherwise the standard rates. */
+  var rates = VIVA.crewRates(person.id);
+
+  /* The service durations and their prices, taken from the words file. */
+  document.getElementById("shift").innerHTML =
+    '<option value="full">Full-Shift Service · ' + VIVA.RATES.fullHours + ' hours · ' + VIVA.rupees(rates.full) + '</option>' +
+    '<option value="half">Half-Shift Service · ' + VIVA.RATES.halfHours + ' hours · ' + VIVA.rupees(rates.half) + '</option>' +
+    '<option value="hourly">Hourly Service · ' + VIVA.rupees(rates.hourly) + ' per hour</option>';
 
   document.getElementById("selected-crew").innerHTML =
     '<div class="crew-top">' +
@@ -176,16 +180,16 @@ document.addEventListener("DOMContentLoaded", function () {
       '<p class="crew-role mb0">' + person.role + ' &middot; ' + person.city + '</p></div>' +
     '</div>' +
     '<div class="rates" style="margin-top:14px">' +
-      '<div class="rate-row"><span>' + VIVA.RATE_LABELS.hourly + '</span><b>' + VIVA.rupees(person.hourly) + '</b></div>' +
-      '<div class="rate-row"><span>' + VIVA.RATE_LABELS.half + '</span><b>' + VIVA.rupees(person.half) + '</b></div>' +
-      '<div class="rate-row"><span>' + VIVA.RATE_LABELS.full + '</span><b>' + VIVA.rupees(person.full) + '</b></div>' +
+      '<div class="rate-row"><span>' + VIVA.RATE_LABELS.hourly + '</span><b>' + VIVA.rupees(rates.hourly) + '</b></div>' +
+      '<div class="rate-row"><span>' + VIVA.RATE_LABELS.half + '</span><b>' + VIVA.rupees(rates.half) + '</b></div>' +
+      '<div class="rate-row"><span>' + VIVA.RATE_LABELS.full + '</span><b>' + VIVA.rupees(rates.full) + '</b></div>' +
     '</div>';
 
   document.getElementById("book-form").addEventListener("submit", function (e) {
     e.preventDefault();
 
     var shift = document.getElementById("shift").value;
-    var rate = shift === "hourly" ? person.hourly : (shift === "half" ? person.half : person.full);
+    var rate = VIVA.rateFor(person.id, shift);
 
     saveBooking({
       crew: person.name,

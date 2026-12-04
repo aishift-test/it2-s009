@@ -91,16 +91,16 @@
           <div class="form-row">
             <div class="field">
               <label for="hourly">Hourly Service Rate (&#8377; per hour)</label>
-              <input type="number" id="hourly" min="0" placeholder="99">
+              <input type="number" id="hourly" min="0" placeholder="149">
             </div>
             <div class="field">
               <label for="half">Half-Shift Service Rate (&#8377; for 5 hours)</label>
-              <input type="number" id="half" min="0" placeholder="549">
+              <input type="number" id="half" min="0" placeholder="699">
             </div>
           </div>
           <div class="field">
             <label for="full">Full-Shift Service Rate (&#8377; for 10 hours)</label>
-            <input type="number" id="full" min="0" placeholder="1199">
+            <input type="number" id="full" min="0" placeholder="1299">
           </div>
 
           <div class="field">
@@ -148,7 +148,7 @@
           <div class="panel-head"><h3>Fees, Explained Plainly</h3></div>
           <div class="rates">
             <div class="rate-row"><span>Membership Enrollment (one time)</span><b>&#8377;49</b></div>
-            <div class="rate-row"><span>Service Facilitation Fee</span><b>12%, paid by the Event Host</b></div>
+            <div class="rate-row"><span>Service Facilitation Fee</span><b id="join-fee-line">12%, paid by the Event Host</b></div>
             <div class="rate-row"><span>Fee taken from your earnings</span><b>None</b></div>
           </div>
           <p class="fine" style="margin-top:12px">We never hide a charge behind elegant wording. Every amount is shown before you confirm.</p>
@@ -189,6 +189,14 @@ document.addEventListener("DOMContentLoaded", function () {
   VIVA.SERVICES.forEach(function (s) {
     catEl.insertAdjacentHTML("beforeend", '<option>' + s.name + '</option>');
   });
+
+  /* The standard starting rates, shown as a guide for the new Crew Member. */
+  document.getElementById("hourly").placeholder = VIVA.RATES.hourly;
+  document.getElementById("half").placeholder = VIVA.RATES.half;
+  document.getElementById("full").placeholder = VIVA.RATES.full;
+
+  document.getElementById("join-fee-line").textContent =
+    VIVA.FACILITATION_FEE_PERCENT + "%, paid by the Event Host";
 
   document.getElementById("join-form").addEventListener("submit", function (e) {
     e.preventDefault();

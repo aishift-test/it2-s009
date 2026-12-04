@@ -60,6 +60,8 @@
           <p class="fine">Choose exceptional professionals according to your event requirements and preferred budget.</p>
           <div class="rates" id="rate-box"></div>
           <p class="fine" style="margin-top:14px">Rates are set by the Crew Member. A separate Service Facilitation Fee applies to confirmed bookings and is always shown before you confirm.</p>
+          <div class="rates" id="host-price" style="margin-top:14px"></div>
+          <p class="fine" style="margin-top:10px">Example shown for a Full-Shift Service. The Crew Member receives the full Service Charge.</p>
           <div class="btn-row" style="margin-top:16px">
             <a class="btn btn-wide" id="book-btn" href="book.html">Send Booking Invitation</a>
           </div>
@@ -141,10 +143,22 @@ document.addEventListener("DOMContentLoaded", function () {
   document.getElementById("exp-text").textContent =
     person.exp + " of professional event and hospitality experience, with " + person.events + " completed events.";
 
+  /* The rates this Crew Member charges: their own if they set them in
+     their profile, otherwise the standard rates. */
+  var rates = VIVA.crewRates(person.id);
+
   document.getElementById("rate-box").innerHTML =
-    '<div class="rate-row"><span>' + VIVA.RATE_LABELS.hourly + '</span><b>' + VIVA.rupees(person.hourly) + '</b></div>' +
-    '<div class="rate-row"><span>' + VIVA.RATE_LABELS.half + '</span><b>' + VIVA.rupees(person.half) + '</b></div>' +
-    '<div class="rate-row"><span>' + VIVA.RATE_LABELS.full + '</span><b>' + VIVA.rupees(person.full) + '</b></div>';
+    '<div class="rate-row"><span>' + VIVA.RATE_LABELS.hourly + '</span><b>' + VIVA.rupees(rates.hourly) + '</b></div>' +
+    '<div class="rate-row"><span>' + VIVA.RATE_LABELS.half + '</span><b>' + VIVA.rupees(rates.half) + '</b></div>' +
+    '<div class="rate-row"><span>' + VIVA.RATE_LABELS.full + '</span><b>' + VIVA.rupees(rates.full) + '</b></div>';
+
+  /* What the Event Host pays for a Full-Shift Service, shown as three
+     separate amounts so nothing is hidden. */
+  var price = VIVA.priceBreakdown(rates.full);
+  document.getElementById("host-price").innerHTML =
+    '<div class="rate-row"><span>Service Charge &middot; Full-Shift Service</span><b>' + VIVA.rupees(price.serviceCharge) + '</b></div>' +
+    '<div class="rate-row"><span>Service Facilitation Fee (' + VIVA.FACILITATION_FEE_PERCENT + '%)</span><b>' + VIVA.rupees(price.facilitationFee) + '</b></div>' +
+    '<div class="rate-row"><span><b>Total Payable by Event Host</b></span><b>' + VIVA.rupees(price.total) + '</b></div>';
 
   document.getElementById("verify-text").textContent = person.verified
     ? "This Crew Member's identity has been verified by VIVA CREW. " + VIVA.TERMS.verificationLine

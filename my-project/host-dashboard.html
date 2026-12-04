@@ -115,7 +115,7 @@
           <div class="panel-head"><h3>Secure Payments</h3></div>
           <div class="rates">
             <div class="rate-row"><span>Service Rates</span><b>Paid to your Crew Members</b></div>
-            <div class="rate-row"><span>Service Facilitation Fee</span><b>12% of the service rate</b></div>
+            <div class="rate-row"><span>Service Facilitation Fee</span><b id="fee-line">12% of the service charge</b></div>
             <div class="rate-row"><span>Booking fee</span><b>None</b></div>
             <div class="rate-row"><span>Hidden charges</span><b>None</b></div>
           </div>
@@ -229,6 +229,9 @@ document.addEventListener("DOMContentLoaded", function () {
   fillCrew("my-crew", VIVA.CREW.filter(function (p) { return p.verified; }), 4);
   fillCrew("saved-crew", VIVA.CREW.slice(4, 8), 4);
 
+  document.getElementById("fee-line").textContent =
+    VIVA.FACILITATION_FEE_PERCENT + "% of the service charge";
+
   /* Event Invitations: show the invitations sent from this browser. */
   var all = getBookings();
   var box = document.getElementById("my-invitations");
@@ -238,6 +241,7 @@ document.addEventListener("DOMContentLoaded", function () {
     box.innerHTML = all.map(function (b) {
       var shiftName = b.shift === "hourly" ? VIVA.RATE_LABELS.hourly
                     : (b.shift === "half" ? VIVA.RATE_LABELS.half : VIVA.RATE_LABELS.full);
+      var price = VIVA.priceBreakdown(b.rate);
       return '<div class="card">' +
         '<div class="panel-head" style="border:0;padding:0;margin-bottom:10px">' +
           '<h4 class="mb0">' + b.eventType + ' &middot; ' + b.city + '</h4>' +
@@ -247,7 +251,9 @@ document.addEventListener("DOMContentLoaded", function () {
           '<div class="rate-row"><span>Crew Member</span><b>' + b.crew + '</b></div>' +
           '<div class="rate-row"><span>Date</span><b>' + (b.date || "To be confirmed") + '</b></div>' +
           '<div class="rate-row"><span>Service Duration</span><b>' + shiftName + '</b></div>' +
-          '<div class="rate-row"><span>Service Rate</span><b>' + VIVA.rupees(b.rate) + '</b></div>' +
+          '<div class="rate-row"><span>Service Charge</span><b>' + VIVA.rupees(price.serviceCharge) + '</b></div>' +
+          '<div class="rate-row"><span>Service Facilitation Fee (' + VIVA.FACILITATION_FEE_PERCENT + '%)</span><b>' + VIVA.rupees(price.facilitationFee) + '</b></div>' +
+          '<div class="rate-row"><span><b>Total Payable</b></span><b>' + VIVA.rupees(price.total) + '</b></div>' +
         '</div>' +
         '<div class="btn-row" style="margin-top:12px">' +
           '<a class="btn btn-line btn-small" href="checkout.html">Proceed to Secure Checkout</a>' +
